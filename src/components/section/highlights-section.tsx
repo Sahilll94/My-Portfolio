@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import ArticleList from "@/components/article-list";
+import GoogleSkillsBadges from "@/components/google-skills-badges";
 import LeetCodeBadge from "@/components/leetcode-badge";
 import { DATA } from "@/data/resume";
 
@@ -111,7 +112,7 @@ export default function HighlightsSection() {
 
         <section className={highlightCard}>
           <h3 className="font-semibold">Certifications &amp; training</h3>
-          <ul className="mt-2 -mb-3 divide-y text-sm">
+          <ul className="mt-2 divide-y text-sm">
             {DATA.credentials.certifications.map((item) => (
               <li key={item.title} className="relative grid gap-0.5 py-3 sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-4">
                 {"href" in item ? (
@@ -132,6 +133,7 @@ export default function HighlightsSection() {
               </li>
             ))}
           </ul>
+          <GoogleSkillsBadges />
         </section>
 
         <section className={highlightCard}>
