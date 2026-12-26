@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Car type prediction machine learning interface</title>
+  <desc id="desc">A machine learning interface showing vehicle inputs, a decision tree, and a predicted car category.</desc>
+  <defs>
+    <linearGradient id="page" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eff6ff"/><stop offset="1" stop-color="#dbeafe"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#06b6d4"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#1e3a8a" flood-opacity=".18"/></filter>
+  </defs>
+  <rect width="1200" height="675" rx="28" fill="url(#page)"/><rect x="30" y="30" width="1140" height="615" rx="22" fill="#fff" stroke="#bfdbfe" stroke-width="2"/>
+  <rect x="30" y="30" width="1140" height="76" rx="22" fill="#0f172a"/><path d="M30 83h1140v23H30z" fill="#0f172a"/>
+  <circle cx="70" cy="68" r="9" fill="#fb7185"/><circle cx="99" cy="68" r="9" fill="#facc15"/><circle cx="128" cy="68" r="9" fill="#4ade80"/>
+  <text x="184" y="75" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="20" font-weight="700">Car Type Prediction</text><text x="880" y="73" fill="#93c5fd" font-family="Arial, sans-serif" font-size="15">Decision-tree classifier</text>
+  <rect x="70" y="145" width="470" height="430" rx="20" fill="#f8fafc" stroke="#dbeafe" stroke-width="2"/>
+  <text x="106" y="198" fill="#0f172a" font-family="Arial, sans-serif" font-size="24" font-weight="700">Vehicle details</text><text x="106" y="227" fill="#64748b" font-family="Arial, sans-serif" font-size="15">Enter features to classify the car type</text>
+  <text x="106" y="278" fill="#334155" font-family="Arial, sans-serif" font-size="14" font-weight="700">Horsepower</text><rect x="106" y="291" width="185" height="44" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><text x="128" y="319" fill="#0f172a" font-family="Arial, sans-serif" font-size="16">450 hp</text>
+  <text x="326" y="278" fill="#334155" font-family="Arial, sans-serif" font-size="14" font-weight="700">Seats</text><rect x="326" y="291" width="175" height="44" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><text x="348" y="319" fill="#0f172a" font-family="Arial, sans-serif" font-size="16">5 seats</text>
+  <text x="106" y="375" fill="#334155" font-family="Arial, sans-serif" font-size="14" font-weight="700">Engine size</text><rect x="106" y="388" width="185" height="44" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><text x="128" y="416" fill="#0f172a" font-family="Arial, sans-serif" font-size="16">3.0 L</text>
+  <text x="326" y="375" fill="#334155" font-family="Arial, sans-serif" font-size="14" font-weight="700">Drive type</text><rect x="326" y="388" width="175" height="44" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><text x="348" y="416" fill="#0f172a" font-family="Arial, sans-serif" font-size="16">AWD</text>
+  <rect x="106" y="475" width="395" height="54" rx="13" fill="url(#blue)"/><text x="303" y="509" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="17" font-weight="700">Predict car type</text>
+  <rect x="584" y="145" width="546" height="430" rx="20" fill="#0f172a" filter="url(#shadow)"/>
+  <text x="622" y="198" fill="#f8fafc" font-family="Arial, sans-serif" font-size="24" font-weight="700">Model prediction</text><text x="622" y="227" fill="#94a3b8" font-family="Arial, sans-serif" font-size="15">Decision path from the trained classifier</text>
+  <rect x="805" y="252" width="180" height="56" rx="14" fill="#1d4ed8"/><text x="895" y="286" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="16" font-weight="700">Horsepower &gt; 300</text>
+  <path d="M895 309V346M895 346L756 390M895 346L1034 390" fill="none" stroke="#60a5fa" stroke-width="3"/>
+  <rect x="665" y="390" width="182" height="52" rx="13" fill="#172554" stroke="#60a5fa" stroke-width="2"/><text x="756" y="422" text-anchor="middle" fill="#bfdbfe" font-family="Arial, sans-serif" font-size="15">Seats &lt;= 4</text>
+  <rect x="943" y="390" width="182" height="52" rx="13" fill="#172554" stroke="#60a5fa" stroke-width="2"/><text x="1034" y="422" text-anchor="middle" fill="#bfdbfe" font-family="Arial, sans-serif" font-size="15">Seats &gt; 4</text>
+  <path d="M756 443v30M1034 443v30" fill="none" stroke="#60a5fa" stroke-width="3"/>
+  <rect x="665" y="475" width="182" height="55" rx="14" fill="#064e3b"/><text x="756" y="509" text-anchor="middle" fill="#6ee7b7" font-family="Arial, sans-serif" font-size="17" font-weight="700">Supercar</text>
+  <rect x="943" y="475" width="182" height="55" rx="14" fill="#164e63"/><text x="1034" y="509" text-anchor="middle" fill="#67e8f9" font-family="Arial, sans-serif" font-size="17" font-weight="700">SUV</text>
+</svg>

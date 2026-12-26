@@ -1,7 +1,3 @@
-/**
- * Pagination utilities for blog posts and other content collections
- */
-
 export interface PaginationOptions {
   page: number;
   pageSize: number;
@@ -19,9 +15,6 @@ export interface PaginationResult<T> {
   };
 }
 
-/**
- * Paginate an array of items
- */
 export function paginate<T>(
   items: T[],
   options: PaginationOptions
@@ -47,9 +40,6 @@ export function paginate<T>(
   };
 }
 
-/**
- * Get pagination metadata without slicing the array
- */
 export function getPaginationMeta(
   totalItems: number,
   options: PaginationOptions
@@ -67,9 +57,6 @@ export function getPaginationMeta(
   };
 }
 
-/**
- * Validate and normalize page number
- */
 export function normalizePage(page: number | string | undefined, maxPage: number): number {
   if (typeof page === "string") {
     const parsed = parseInt(page, 10);

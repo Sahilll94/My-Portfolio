@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">SA Car Type Prediction project mark</title>
+  <desc id="desc">A clean SA monogram cover for a decision-tree car classification project.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eff6ff"/><stop offset="1" stop-color="#dbeafe"/></linearGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#06b6d4"/></linearGradient>
+  </defs>
+  <rect width="1200" height="675" rx="28" fill="url(#bg)"/>
+  <path d="M600 118v54M600 172l-128 78M600 172l128 78M472 250v74M728 250v74M472 324l-78 75M472 324l78 75M728 324l-78 75M728 324l78 75" fill="none" stroke="#60a5fa" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="600" cy="111" r="34" fill="#0f172a" stroke="url(#mark)" stroke-width="8"/>
+  <circle cx="472" cy="244" r="28" fill="#0f172a" stroke="#60a5fa" stroke-width="6"/>
+  <circle cx="728" cy="244" r="28" fill="#0f172a" stroke="#60a5fa" stroke-width="6"/>
+  <circle cx="394" cy="406" r="25" fill="#0f172a" stroke="#38bdf8" stroke-width="6"/>
+  <circle cx="550" cy="406" r="25" fill="#0f172a" stroke="#38bdf8" stroke-width="6"/>
+  <circle cx="650" cy="406" r="25" fill="#0f172a" stroke="#38bdf8" stroke-width="6"/>
+  <circle cx="806" cy="406" r="25" fill="#0f172a" stroke="#38bdf8" stroke-width="6"/>
+  <text x="600" y="130" text-anchor="middle" fill="url(#mark)" font-family="Arial, sans-serif" font-size="31" font-weight="800">SA</text>
+  <rect x="334" y="490" width="532" height="98" rx="49" fill="#ffffff" fill-opacity=".92" stroke="#bfdbfe" stroke-width="2"/>
+  <text x="600" y="530" text-anchor="middle" fill="#0f172a" font-family="Arial, sans-serif" font-size="25" font-weight="700">Car Type Prediction</text>
+  <text x="600" y="558" text-anchor="middle" fill="#64748b" font-family="Arial, sans-serif" font-size="15">Decision-tree machine learning project</text>
+</svg>

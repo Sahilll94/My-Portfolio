@@ -1,701 +1,690 @@
 import { Icons } from "@/components/icons";
-import { HomeIcon, NotebookIcon } from "lucide-react";
+import { BookOpenText, Instagram } from "lucide-react";
+import type { ReactNode } from "react";
 import { ReactLight } from "@/components/ui/svgs/reactLight";
-import { NextjsIconDark } from "@/components/ui/svgs/nextjsIconDark";
-import { Typescript } from "@/components/ui/svgs/typescript";
 import { Nodejs } from "@/components/ui/svgs/nodejs";
 import { Python } from "@/components/ui/svgs/python";
-import { Golang } from "@/components/ui/svgs/golang";
-import { Postgresql } from "@/components/ui/svgs/postgresql";
-import { Docker } from "@/components/ui/svgs/docker";
-import { Kubernetes } from "@/components/ui/svgs/kubernetes";
-import { Java } from "@/components/ui/svgs/java";
-import { Csharp } from "@/components/ui/svgs/csharp";
 
 export const DATA = {
-  name: "Dillion Verma",
-  initials: "DV",
-  url: "https://dillion.io",
-  location: "San Francisco, CA",
-  locationLink: "https://www.google.com/maps/place/sanfrancisco",
+  name: "Sahil",
+  initials: "S",
+  url: "https://devbysahil.com",
+  location: "Chennai, India",
+  locationLink:
+    "https://www.google.com/maps/search/?api=1&query=Chennai%2C+Tamil+Nadu%2C+India",
   description:
-    "Software Engineer turned Entrepreneur. I love building things and helping people. Very active on Twitter.",
+    "Software Development Engineer building scalable backend and distributed systems, real-time platforms, and AI-enabled products.",
   summary:
-    "At the end of 2022, I quit my job as a software engineer to go fulltime into building and scaling my own SaaS businesses. In the past, [I pursued a double degree in computer science and business](/#education), [interned at big tech companies in Silicon Valley](https://www.youtube.com/watch?v=d-LJ2e5qKdE), and [competed in over 21 hackathons for fun](/#hackathons). I also had the pleasure of being a part of the first ever in-person cohort of buildspace called [buildspace sf1](https://buildspace.so/sf1).",
-  avatarUrl: "/me.png",
+    "I am a Computer Science and Engineering graduate and Software Development Engineer building production-grade backend systems, financial platforms, and AI-enabled products. I work across Django/DRF, FastAPI, Node.js, PostgreSQL, Redis, WebSockets, React, Next.js, Docker, Linux, AWS, and CI/CD. I enjoy turning complex requirements into secure, resilient, and practical products, from real-time workflows to end-to-end user experiences. Alongside engineering, I contribute to open source and support developer communities.",
+  avatarUrl: "/profile_photo_clean.png",
+  resumeUrl: "/sahil-resume.pdf",
   skills: [
-    { name: "React", icon: ReactLight },
-    { name: "Next.js", icon: NextjsIconDark },
-    { name: "Typescript", icon: Typescript },
-    { name: "Node.js", icon: Nodejs },
+    { name: "Backend Engineering" },
+    { name: "Distributed Systems" },
+    { name: "System Design" },
+    { name: "Software Architecture" },
+    { name: "API Design" },
+    { name: "Security & Authentication" },
+    { name: "TypeScript" },
+    { name: "JavaScript" },
     { name: "Python", icon: Python },
-    { name: "Go", icon: Golang },
-    { name: "Postgres", icon: Postgresql },
-    { name: "Docker", icon: Docker },
-    { name: "Kubernetes", icon: Kubernetes },
-    { name: "Java", icon: Java },
-    { name: "C++", icon: Csharp },
-  ],
-  navbar: [
-    { href: "/", icon: HomeIcon, label: "Home" },
-    { href: "/blog", icon: NotebookIcon, label: "Blog" },
+    { name: "C++" },
+    { name: "SQL" },
+    { name: "React.js", icon: ReactLight },
+    { name: "Next.js" },
+    { name: "React Native (Expo)", icon: ReactLight },
+    { name: "Tailwind CSS" },
+    { name: "Redux" },
+    { name: "Node.js", icon: Nodejs },
+    { name: "Express.js" },
+    { name: "FastAPI" },
+    { name: "Django / DRF" },
+    { name: "HTML/CSS" },
+    { name: "PostgreSQL" },
+    { name: "Redis" },
+    { name: "MongoDB" },
+    { name: "MySQL" },
+    { name: "Celery" },
+    { name: "Firebase / FCM" },
+    { name: "REST APIs" },
+    { name: "WebSockets" },
+    { name: "JWT / OAuth" },
+    { name: "RBAC" },
+    { name: "2FA / OTP" },
+    { name: "Git" },
+    { name: "GitHub" },
+    { name: "GitHub Actions" },
+    { name: "Docker" },
+    { name: "Linux" },
+    { name: "Shell / Bash" },
+    { name: "AWS" },
+    { name: "AWS EC2" },
+    { name: "AWS Lambda" },
+    { name: "AWS CLI" },
+    { name: "Nginx" },
+    { name: "PM2" },
+    { name: "PgBouncer" },
+    { name: "CI/CD" },
+    { name: "Vercel" },
+    { name: "Postman" },
+    { name: "Figma" },
   ],
   contact: {
-    email: "hello@example.com",
-    tel: "+123456789",
+    email: "contact@devbysahil.com",
+    personalEmail: "sahilk64555@gmail.com",
+    tel: "+91 9427725180",
+    location: "Chennai, India",
+    locationLink:
+      "https://www.google.com/maps/search/?api=1&query=Chennai%2C+Tamil+Nadu%2C+India",
     social: {
       GitHub: {
         name: "GitHub",
-        url: "https://dub.sh/dillion-github",
+        url: "https://github.com/Sahilll94",
         icon: Icons.github,
         navbar: true,
       },
-
       LinkedIn: {
         name: "LinkedIn",
-        url: "https://dub.sh/dillion-linkedin",
+        url: "https://www.linkedin.com/in/sahilll94/",
         icon: Icons.linkedin,
-
         navbar: true,
       },
       X: {
-        name: "X",
-        url: "https://dub.sh/dillion-twitter",
+        name: "Twitter / X",
+        url: "https://x.com/Sa_hilll94",
         icon: Icons.x,
-
         navbar: true,
       },
-      Youtube: {
-        name: "Youtube",
-        url: "https://dub.sh/dillion-youtube",
-        icon: Icons.youtube,
+      Instagram: {
+        name: "Instagram",
+        url: "https://www.instagram.com/sa_hilll94/",
+        icon: Instagram,
         navbar: true,
+      },
+      Medium: {
+        name: "Medium",
+        url: "https://medium.com/@sa_hilll94",
+        icon: BookOpenText,
+        navbar: false,
       },
       email: {
-        name: "Send Email",
-        url: "#",
+        name: "Email",
+        url: "mailto:contact@devbysahil.com",
         icon: Icons.email,
-
-        navbar: false,
+        navbar: true,
       },
     },
   },
-
   work: [
     {
-      company: "Atomic Finance",
-      href: "https://atomic.finance",
+      company: "PinSec.Ai",
+      href: "https://www.pinsec.ai/",
       badges: [],
-      location: "Remote",
-      title: "Bitcoin Protocol Engineer",
-      logoUrl: "/atomic.png",
-      start: "May 2021",
-      end: "Oct 2022",
-      description:
-        "Implemented the Bitcoin discreet log contract (DLC) protocol specifications as an open source Typescript SDK. Dockerized all microservices and setup production kubernetes cluster. Architected a data lake using AWS S3 and Athena for historical backtesting of bitcoin trading strategies. Built a mobile app using react native and typescript.",
+      location: "Chennai, India",
+      logoUrl: "/pinsec-icon.png",
+      roles: [
+        {
+          title: "Software Development Engineer",
+          employmentType: "Full-time",
+          start: "April 2026",
+          highlight:
+            "Built an end-to-end B2C wealth platform | 7-stage KYC-to-Account Aggregator workflow | LLM and multilingual speech orchestration",
+          description:
+            "Owned end-to-end development of a distributed, voice-first digital wealth advisory platform using React, TypeScript, FastAPI, PostgreSQL, Redis, and Docker. Built a 17-stage financial workflow, LLM conversation orchestration, multilingual speech interfaces, financial data pipelines, and resilient integrations for KYC, Account Aggregation, e-signatures, and consent management. Productionized the platform with authentication, encryption, RBAC, audit logging, rate limiting, health checks, migrations, and automated testing.",
+        },
+        {
+          title: "Full Stack Developer Intern",
+          employmentType: "Internship",
+          start: "December 2025",
+          end: "April 2026",
+          highlight:
+            "Built a real-time quant trading dashboard with live P&L tracking across 40+ strategies | WebSockets and Redis Pub/Sub for real-time positions | 2FA, RBAC, async exports, and Linux/Nginx deployments",
+          description:
+            "Built a real-time quant trading dashboard with React, TypeScript, Django/DRF, WebSockets, Redis pub/sub, and Celery for live P&L and position tracking across 40+ strategies. Implemented OTP, TOTP-based 2FA, JWT sessions, RBAC, performance analytics, live-vs-backtest comparisons, asynchronous exports, and secure Linux/Nginx/PgBouncer deployments.",
+        },
+      ],
     },
     {
-      company: "Shopify",
+      company: "Kalvium",
+      href: "https://kalvium.com/",
       badges: [],
-      href: "https://shopify.com",
-      location: "Remote",
-      title: "Software Engineer",
-      logoUrl: "/shopify.svg",
-      start: "January 2021",
-      end: "April 2021",
+      location: "Bengaluru, India",
+      title: "Project Engineer Intern",
+      logoUrl: "/kalvium-icon.png",
+      start: "May 2025",
+      end: "December 2025",
+      highlight:
+        "Led a six-member team | designed CampusLeet contests and Dojo tracks | authored interview-grade DSA problems",
       description:
-        "Implemented a custom Kubernetes controller in Go to automate the deployment of MySQL and ProxySQL custom resources in order to enable 2,000+ internal developers to instantly deploy their app databases to production. Wrote several scripts in Go to automate MySQL database failovers while maintaining master-slave replication topologies and keeping Zookeeper nodes consistent with changes.",
+        "Led a six-member team through sprint planning, task distribution, progress tracking, and mentoring. Designed and curated DSA problems for CampusLeet contests and Dojo practice tracks, and collaborated on improvements to an in-house LeetCode-style learning platform.",
     },
     {
-      company: "Nvidia",
-      href: "https://nvidia.com/",
+      company: "Dhobi G",
+      href: "https://dhobig.com/",
       badges: [],
-      location: "Santa Clara, CA",
-      title: "Software Engineer",
-      logoUrl: "/nvidia.png",
-      start: "January 2020",
-      end: "April 2020",
+      location: "Chennai, India",
+      title: "Technical (Software Development)",
+      logoUrl: "/dhobig-icon.png",
+      start: "February 2025",
+      end: "April 2025",
+      highlight:
+        "Built Django and FCM push notifications for logistics | validated delivery with Expo and React Native | contributed to backend and mobile workflows",
       description:
-        "Architected and wrote the entire MVP of the GeForce Now Cloud Gaming internal admin and A/B testing dashboard using React, Redux, TypeScript, and Python.",
+        "Designed and implemented a Django and Firebase Cloud Messaging (FCM) push-notification system for logistics workflows, then built the React Native frontend with Expo to test notification delivery across mobile workflows. Collaborated with the technical team to support real-time operational needs.",
+    },
+  ],
+  openSource: [
+    {
+      company: "GirlScript Summer of Code",
+      href: "https://github.com/Sahilll94/Travel-Book",
+      badges: [],
+      location: "India",
+      title: "Project Admin",
+      logoUrl: "/gssoc-icon.png",
+      start: "June 2025",
+      end: "October 2025",
+      description: (
+        <>
+          Open-sourced{" "}
+          <a
+            href="https://travelbook.devbysahil.com/"
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-foreground underline decoration-muted-foreground/60 underline-offset-2 transition-colors hover:text-primary"
+          >
+            Travel-Book
+          </a>
+          , onboarded contributors, reviewed and merged pull requests, and
+          guided contributors on Git, GitHub workflows, branching strategies,
+          and pull-request best practices while managing issues and milestones.
+        </>
+      ),
     },
     {
-      company: "Splunk",
-      href: "https://splunk.com",
+      company: "Data Science Club, VIT Bhopal University",
+      href: "https://vitbhopal.ac.in/",
       badges: [],
-      location: "San Jose, CA",
-      title: "Software Engineer",
-      logoUrl: "/splunk.svg",
-      start: "January 2019",
-      end: "April 2019",
+      location: "Bhopal, India",
+      title: "Winter of Code - Project Admin",
+      logoUrl: "/vit-bhopal-icon.jpg",
+      dateLabel: "January 15, 2026",
+      start: "January 2026",
+      end: "January 2026",
+      pdfUrl: "/certificates/winter-dsc-open-source.pdf",
+      pdfTitle: "Winter of Code certificate",
+      pdfLabel: "View certificate",
       description:
-        "Co-developed a prototype iOS app with another intern in Swift for the new Splunk Phantom security orchestration product (later publicly demoed and launched at .conf annual conference in Las Vegas). Implemented a realtime service for the iOS app in Django (Python) and C++; serialized data using protobufs transmitted over gRPC resulting in an approximate 500% increase in data throughput.",
+        "Participated as a Project Admin in the Winter of Code organized by the Data Science Club, VIT Bhopal University, on January 15, 2026. The programme strengthened my experience with project coordination, collaborative learning, and applying technical concepts in an open-source community setting.",
+    },
+  ],
+  leadership: [
+    {
+      company: "Codezilla Club",
+      href: "https://www.codezillaclub.tech/",
+      badges: [],
+      location: "SRM IST, Chennai",
+      title: "Technical Head",
+      logoUrl: "/codezilla-icon.png",
+      start: "June 2024",
+      end: "May 2025",
+      description:
+        "Led the technical team of SRM IST's official tech club. Organized coding workshops, hands-on sessions, and Git/GitHub training; mentored students in DSA, web development, and project building; and supported coding competitions, technical talks, and inter-college events.",
     },
     {
-      company: "Lime",
-      href: "https://li.me/",
+      company: "Codezilla Club",
+      href: "https://www.codezillaclub.tech/",
       badges: [],
-      location: "San Francisco, CA",
-      title: "Software Engineer",
-      logoUrl: "/lime.svg",
-      start: "January 2018",
-      end: "April 2018",
+      location: "SRM IST, Chennai",
+      title: "Design Team Member",
+      logoUrl: "/codezilla-icon.png",
+      start: "March 2023",
+      end: "June 2024",
       description:
-        "Proposed and implemented an internal ruby API for sending/receiving commands to scooters over LTE networks. Developed a fully automated bike firmware update system to handle asynchronous firmware updates of over 100,000+ scooters worldwide, and provide progress reports in real-time using React, Ruby on Rails, PostgreSQL and AWS EC2 saving hundreds of developer hours.",
+        "Contributed to the club's design team through Figma-based UI/UX work, promotional creatives, and event communication materials.",
     },
     {
-      company: "Mitre Media",
-      href: "https://mitremedia.com/",
+      company: "GDSC SRMIST Ramapuram Campus",
+      href: "https://www.linkedin.com/in/dsc-srm-ramapuram/",
       badges: [],
-      location: "Toronto, ON",
-      title: "Software Engineer",
-      logoUrl: "/mitremedia.png",
-      start: "May 2017",
-      end: "August 2017",
+      location: "SRM IST, Chennai",
+      title: "Design Team Member",
+      logoUrl: "/companies/gdsc.png",
+      start: "October 2023",
+      end: "January 2024",
       description:
-        "Designed and implemented a robust password encryption and browser cookie storage system in Ruby on Rails. Leveraged the Yahoo finance API to develop the dividend.com equity screener",
+        "Contributed to the GDSC design team through Figma and UI/UX work, created event materials, and conducted informative sessions that supported innovation and peer learning.",
+    },
+  ],
+  additional: [
+    {
+      company: "Indian Institute of Technology, Kanpur",
+      href: "https://www.iitk.ac.in/",
+      badges: [],
+      location: "Kanpur, India",
+      title: "Winter Trainee - Python for Data Science",
+      logoUrl: "/iit-kanpur-icon.png",
+      start: "December 2023",
+      end: "February 2024",
+      description:
+        "Completed the Python for Data Science program, building a foundation in Python and data science concepts through a rigorous, blockchain-verified training experience.",
     },
   ],
   education: [
     {
-      school: "Buildspace",
-      href: "https://buildspace.so",
-      degree: "s3, s4, sf1, s5",
-      logoUrl: "/buildspace.jpg",
-      start: "2023",
-      end: "2024",
+      school: "SRM Institute of Science and Technology",
+      href: "https://www.srmist.edu.in/",
+      degree: "B.Tech. in Computer Science and Engineering",
+      logoUrl: "/srmist-icon.png",
+      start: "June 2022",
+      end: "May 2026",
+      specialization: "Internet of Things (IoT)",
+      campus: "Chennai, India",
+      cgpa: "8.68 / 10",
+      aggregate: "86.80%",
+      overview:
+        "Developed a strong foundation in computer science, software engineering, distributed systems, networking, and IoT through coursework, engineering projects, internships, technical leadership, and open-source contributions.",
+      coursework: [
+        "Data Structures & Algorithms",
+        "Operating Systems",
+        "Database Management Systems",
+        "Computer Networks",
+        "Software Engineering",
+        "Internet of Things",
+      ],
+      academicHighlights: [
+        "Technical Club Contributor - Department of IoT & CSBS",
+        "Selected for PRIME IAS UPSC-CSE Fellowship, 2024",
+      ],
     },
+  ],
+  milestones: [
     {
-      school: "University of Waterloo",
-      href: "https://uwaterloo.ca",
-      degree: "Bachelor's Degree of Computer Science (BCS)",
-      logoUrl: "/waterloo.png",
-      start: "2016",
-      end: "2021",
-    },
-    {
-      school: "Wilfrid Laurier University",
-      href: "https://wlu.ca",
-      degree: "Bachelor's Degree of Business Administration (BBA)",
-      logoUrl: "/laurier.png",
-      start: "2016",
-      end: "2021",
-    },
-    {
-      school: "International Baccalaureate",
-      href: "https://ibo.org",
-      degree: "IB Diploma",
-      logoUrl: "/ib.png",
-      start: "2012",
-      end: "2016",
+      company: "Indian Army SSC (Tech)-68",
+      href: "https://www.joinindianarmy.nic.in/",
+      badges: [],
+      location: "Selection Centre South, Bengaluru",
+      title: "SSB Candidate",
+      logoUrl: "/ssb-army-emblem.webp",
+      start: "26 December 2026",
+      end: "30 December 2026",
+      highlight:
+        "First SSB attempt | progressed through the assessment stages to the final conference | Conference out | SSC (Tech)-68",
+      description:
+        "This was my first SSB attempt for the Indian Army's 68th Short Service Commission (Technical) entry at Selection Centre South, Bengaluru. I progressed through the assessment stages until the final conference, where I was conference out (not recommended) for this entry.",
     },
   ],
   projects: [
     {
-      title: "Chat Collect",
-      href: "https://chatcollect.com",
-      dates: "Jan 2024 - Feb 2024",
-      active: true,
+      title: "Travel-Book",
+      category: "Full-stack Products",
+      href: "https://travelbook.devbysahil.com/",
       description:
-        "With the release of the [OpenAI GPT Store](https://openai.com/blog/introducing-the-gpt-store), I decided to build a SaaS which allows users to collect email addresses from their GPT users. This is a great way to build an audience and monetize your GPT API usage.",
-      technologies: [
-        "Next.js",
-        "Typescript",
-        "PostgreSQL",
-        "Prisma",
-        "TailwindCSS",
-        "Stripe",
-        "Shadcn UI",
-        "Magic UI",
-      ],
+        "An end-to-end travel journal for preserving places, photos, and stories. Users can manage travel memories, organize story content, and share travel profiles through a MERN application with authentication and AWS-backed deployment.",
+      technologies: ["MongoDB", "Express.js", "React.js", "Node.js", "AWS EC2", "PM2"],
       links: [
-        {
-          type: "Website",
-          href: "https://chatcollect.com",
-          icon: <Icons.globe className="size-3" />,
-        },
-      ],
-      image: "",
-      video:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/chat-collect.mp4",
-    },
-    {
-      title: "Magic UI",
-      href: "https://magicui.design",
-      dates: "June 2023 - Present",
-      active: true,
-      description:
-        "Designed, developed and sold animated UI components for developers.",
-      technologies: [
-        "Next.js",
-        "Typescript",
-        "PostgreSQL",
-        "Prisma",
-        "TailwindCSS",
-        "Stripe",
-        "Shadcn UI",
-        "Magic UI",
-      ],
-      links: [
-        {
-          type: "Website",
-          href: "https://magicui.design",
-          icon: <Icons.globe className="size-3" />,
-        },
         {
           type: "Source",
-          href: "https://github.com/magicuidesign/magicui",
+          href: "https://github.com/Sahilll94/Travel-Book",
+          icon: <Icons.github className="size-3" />,
+        },
+        {
+          type: "Live",
+          href: "https://travelbook.devbysahil.com/",
+          icon: <Icons.globe className="size-3" />,
+        },
+        {
+          type: "Docs",
+          href: "https://travelbook-api-docs.devbysahil.com/travel-book-api-documentation",
+          icon: <BookOpenText className="size-3" />,
+        },
+      ],
+      image: "/projects/travel-book.png",
+      video: "/videos/travel-book.webm",
+    },
+    {
+      title: "Stock Market Portfolio Tracker",
+      category: "Full-stack Products",
+      href: "https://portfoliotrack.devbysahil.com/",
+      description:
+        "A full-stack wealth-management application for tracking Indian stock investments, transactions, holdings, portfolio performance, distribution, and real-time market data in one responsive dashboard.",
+      technologies: ["React.js", "Node.js", "MongoDB", "Real-time Data", "Docker"],
+      links: [
+        {
+          type: "Source",
+          href: "https://github.com/Sahilll94/Stock-Market-Portfolio-Tracker",
+          icon: <Icons.github className="size-3" />,
+        },
+        {
+          type: "Live",
+          href: "https://portfoliotrack.devbysahil.com/",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+      video: "/videos/stock-market-portfolio-tracker.webm",
+    },
+    {
+      title: "Article App",
+      category: "Full-stack Products",
+      href: "https://article.devbysahil.com/",
+      description:
+        "A full-stack publishing platform for writing, previewing, publishing, and discovering articles. It includes drafts, featured images, tags, categories, SEO-ready article pages, user profiles, and social connections between writers.",
+      technologies: ["React.js", "Node.js", "MongoDB", "Markdown", "Cloudinary"],
+      links: [
+        {
+          type: "Source",
+          href: "https://github.com/Sahilll94/Article-App",
+          icon: <Icons.github className="size-3" />,
+        },
+        {
+          type: "Live",
+          href: "https://article.devbysahil.com/",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+      video: "/videos/article-app.webm",
+    },
+    {
+      title: "ELD Trip Planner",
+      category: "Full-stack Products",
+      href: "https://eld.devbysahil.com/",
+      description:
+        "A browser-based trip-planning tool for drivers and dispatchers. It generates provider-backed routes, pickup and drop-off plans, fuel and rest activities, duty-status timelines, daily logs, and an hours-of-service review before a trip begins.",
+      technologies: ["Python", "React.js", "Route Planning", "Interactive Maps"],
+      links: [
+        {
+          type: "Source",
+          href: "https://github.com/Sahilll94/spotter-eld-trip-planner",
+          icon: <Icons.github className="size-3" />,
+        },
+        {
+          type: "Live",
+          href: "https://eld.devbysahil.com/",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+      video: "/videos/eld-trip-planner.webm",
+    },
+    {
+      title: "Rajasthan Leap",
+      category: "Full-stack Products",
+      href: "https://job-portal-frontend-ju4r.vercel.app/",
+      description:
+        "An interactive job and internship platform for students in Rajasthan's technical education ecosystem. Students can create profiles and discover opportunities while employers and institutions can publish and manage openings.",
+      technologies: ["React.js", "Tailwind CSS", "Redux", "REST API", "Vercel"],
+      links: [
+        {
+          type: "Source",
+          href: "https://github.com/Sahilll94/Job-Portal-Frontend",
+          icon: <Icons.github className="size-3" />,
+        },
+        {
+          type: "Live",
+          href: "https://job-portal-frontend-ju4r.vercel.app/",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+      image: "/projects/rajasthan-leap.png",
+      video: "/videos/rajasthan-leap.webm",
+    },
+    {
+      title: "AI Fitness Coach",
+      category: "AI & Machine Learning",
+      href: "https://fitness.devbysahil.com/",
+      description:
+        "An AI fitness assistant that creates personalized workout and diet plans, adds voice narration and generated visuals, and supports PDF export, dark mode, and persistent user preferences.",
+      technologies: ["Next.js", "Google Gemini", "ElevenLabs", "Replicate"],
+      links: [
+        {
+          type: "Source",
+          href: "https://github.com/Sahilll94/AI-Fitness-Coach-App",
+          icon: <Icons.github className="size-3" />,
+        },
+        {
+          type: "Live",
+          href: "https://fitness.devbysahil.com/",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+      video: "/videos/ai-fitness-coach.webm",
+    },
+    {
+      title: "Movie Recommendation System",
+      category: "AI & Machine Learning",
+      href: "https://movie-recommendation-sahil.streamlit.app/",
+      description:
+        "A content-based recommendation system that suggests similar movies using plot descriptions, genres, and directors, with filters for title, year, rating, genre, and director plus interactive data visualizations.",
+      technologies: ["Python", "Streamlit", "Machine Learning", "Data Visualization"],
+      links: [
+        {
+          type: "Source",
+          href: "https://github.com/Sahilll94/Movie-Recommendation-System",
+          icon: <Icons.github className="size-3" />,
+        },
+        {
+          type: "Live",
+          href: "https://movie-recommendation-sahil.streamlit.app/",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+      video: "/videos/movie-recommendation-system.webm",
+    },
+    {
+      title: "Crop Recommendation System",
+      category: "AI & Machine Learning",
+      href: "https://crop-recommendation-system-sahil.streamlit.app/",
+      description:
+        "A machine-learning application that recommends suitable crops from soil nutrients and environmental conditions including nitrogen, phosphorus, potassium, temperature, humidity, pH, and rainfall.",
+      technologies: ["Python", "Streamlit", "Machine Learning", "Agricultural Data"],
+      links: [
+        {
+          type: "Source",
+          href: "https://github.com/Sahilll94/Crop-Recommendation-System",
+          icon: <Icons.github className="size-3" />,
+        },
+        {
+          type: "Live",
+          href: "https://crop-recommendation-system-sahil.streamlit.app/",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+      video: "/videos/crop-recommendation-system.webm",
+    },
+    {
+      title: "Car Type Prediction",
+      category: "AI & Machine Learning",
+      href: "https://github.com/Sahilll94/Car-type-prediction-using-Decision-Tree",
+      description:
+        "A supervised-learning project that uses a decision-tree classifier to predict car categories such as supercar and SUV from features including horsepower and number of seats, using a self-created dataset.",
+      technologies: ["Python", "Jupyter Notebook", "Decision Trees", "Machine Learning"],
+      links: [
+        {
+          type: "Source",
+          href: "https://github.com/Sahilll94/Car-type-prediction-using-Decision-Tree",
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "",
-      video: "https://cdn.magicui.design/bento-grid.mp4",
+      image: "/projects/sa-car-type-prediction.svg",
     },
     {
-      title: "llm.report",
-      href: "https://llm.report",
-      dates: "April 2023 - September 2023",
-      active: true,
+      title: "WriteRight",
+      category: "Developer Tools",
+      href: "https://github.com/Sahilll94/WriteRight/releases",
       description:
-        "Developed an open-source logging and analytics platform for OpenAI: Log your ChatGPT API requests, analyze costs, and improve your prompts.",
-      technologies: [
-        "Next.js",
-        "Typescript",
-        "PostgreSQL",
-        "Prisma",
-        "TailwindCSS",
-        "Shadcn UI",
-        "Magic UI",
-        "Stripe",
-        "Cloudflare Workers",
-      ],
+        "A cross-platform desktop writing assistant that uses Gemini to correct grammar and improve readability from a lightweight keyboard-driven workflow, with downloadable releases for desktop platforms.",
+      technologies: ["Electron.js", "Gemini API", "JavaScript", "Desktop App"],
       links: [
-        {
-          type: "Website",
-          href: "https://llm.report",
-          icon: <Icons.globe className="size-3" />,
-        },
         {
           type: "Source",
-          href: "https://github.com/dillionverma/llm.report",
+          href: "https://github.com/Sahilll94/WriteRight",
           icon: <Icons.github className="size-3" />,
         },
-      ],
-      image: "",
-      video: "https://cdn.llm.report/openai-demo.mp4",
-    },
-    {
-      title: "Automatic Chat",
-      href: "https://automatic.chat",
-      dates: "April 2023 - March 2024",
-      active: true,
-      description:
-        "Developed an AI Customer Support Chatbot which automatically responds to customer support tickets using the latest GPT models.",
-      technologies: [
-        "Next.js",
-        "Typescript",
-        "PostgreSQL",
-        "Prisma",
-        "TailwindCSS",
-        "Shadcn UI",
-        "Magic UI",
-        "Stripe",
-        "Cloudflare Workers",
-      ],
-      links: [
         {
-          type: "Website",
-          href: "https://automatic.chat",
+          type: "Download",
+          href: "https://github.com/Sahilll94/WriteRight/releases",
           icon: <Icons.globe className="size-3" />,
         },
       ],
-      image: "",
-      video:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/automatic-chat.mp4",
+      image: "/projects/writeright.png",
+    },
+    {
+      title: "CodeClock",
+      category: "Developer Tools",
+      href: "https://github.com/Sahilll94/CodeClock/releases/tag/v2",
+      description:
+        "A Chrome extension that tracks time spent across websites, stores usage logs locally with Chrome Storage, and presents the results in a compact dark-themed popup with simple controls.",
+      technologies: ["JavaScript", "Chrome Extension", "HTML/CSS", "Chrome Storage"],
+      links: [
+        {
+          type: "Source",
+          href: "https://github.com/Sahilll94/CodeClock",
+          icon: <Icons.github className="size-3" />,
+        },
+        {
+          type: "Release",
+          href: "https://github.com/Sahilll94/CodeClock/releases/tag/v2",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+      image: "/projects/sa-codeclock.svg",
+    },
+    {
+      title: "devtrack CLI",
+      category: "Developer Tools",
+      href: "https://www.npmjs.com/package/devtrack-cli",
+      description:
+        "A lightweight Node.js command-line task manager for adding, listing, completing, and removing tasks with local JSON storage, published as an NPM package.",
+      technologies: ["Node.js", "CLI", "NPM", "JavaScript"],
+      links: [
+        {
+          type: "Source",
+          href: "https://github.com/Sahilll94/devtrack-CLI",
+          icon: <Icons.github className="size-3" />,
+        },
+        {
+          type: "NPM",
+          href: "https://www.npmjs.com/package/devtrack-cli",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+      image: "/projects/devtrack.png",
+    },
+    {
+      title: "Codezilla Club Website",
+      category: "Community & Leadership",
+      href: "https://codezilla.devbysahil.com/",
+      description:
+        "The official SRMIST Codezilla Club website, built to present the student community, its events, contributors, and technical initiatives in one public-facing platform.",
+      technologies: ["React.js", "Vite", "JavaScript", "Community Platform"],
+      links: [
+        {
+          type: "Source",
+          href: "https://github.com/Sahilll94/Codezilla",
+          icon: <Icons.github className="size-3" />,
+        },
+        {
+          type: "Live",
+          href: "https://codezilla.devbysahil.com/",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+      video: "/videos/codezilla-club.webm",
     },
   ],
-  hackathons: [
+  leetcode: {
+    username: "sa_hilll94",
+    solved: "400+",
+    href: "https://leetcode.com/u/sa_hilll94/",
+    statsImage:
+      "https://leetcard.jacoblin.cool/sa_hilll94?font=Encode%20Sans%20Semi%20Expanded&ext=heatmap",
+  },
+  achievements: [
     {
-      title: "Hack Western 5",
-      dates: "November 23rd - 25th, 2018",
-      location: "London, Ontario",
-      description:
-        "Developed a mobile application which delivered bedtime stories to children using augmented reality.",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/hack-western.png",
-      mlh: "https://s3.amazonaws.com/logged-assets/trust-badge/2019/mlh-trust-badge-2019-white.svg",
-      links: [],
-    },
-    {
-      title: "Hack The North",
-      dates: "September 14th - 16th, 2018",
-      location: "Waterloo, Ontario",
-      description:
-        "Developed a mobile application which delivers university campus wide events in real time to all students.",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/hack-the-north.png",
-      mlh: "https://s3.amazonaws.com/logged-assets/trust-badge/2019/mlh-trust-badge-2019-white.svg",
-      links: [],
-    },
-    {
-      title: "FirstNet Public Safety Hackathon",
-      dates: "March 23rd - 24th, 2018",
-      location: "San Francisco, California",
-      description:
-        "Developed a mobile application which communcicates a victims medical data from inside an ambulance to doctors at hospital.",
-      icon: "public",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/firstnet.png",
-      links: [],
-    },
-    {
-      title: "DeveloperWeek Hackathon",
-      dates: "February 3rd - 4th, 2018",
-      location: "San Francisco, California",
-      description:
-        "Developed a web application which aggregates social media data regarding cryptocurrencies and predicts future prices.",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/developer-week.jpg",
-      links: [
-        {
-          title: "Github",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/cryptotrends/cryptotrends",
-        },
+      title: "Practice milestones",
+      badges: [
+        { days: 100, date: "2025-07-20", image: "/achievements/100-days-2025.png" },
+        { days: 50, date: "2025-02-20", image: "/achievements/50-days-2025.png" },
+        { days: 100, date: "2024-11-27", image: "/achievements/100-days-2024.png" },
+        { days: 50, date: "2024-10-07", image: "/achievements/50-days-2024.png" },
       ],
     },
     {
-      title: "HackDavis",
-      dates: "January 20th - 21st, 2018",
-      location: "Davis, California",
-      description:
-        "Developed a mobile application which allocates a daily carbon emission allowance to users to move towards a sustainable environment.",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/hack-davis.png",
-      win: "Best Data Hack",
-      mlh: "https://s3.amazonaws.com/logged-assets/trust-badge/2018/white.svg",
-      links: [
-        {
-          title: "Devpost",
-          icon: <Icons.globe className="h-4 w-4" />,
-          href: "https://devpost.com/software/my6footprint",
-        },
-        {
-          title: "ML",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/Wallet6/my6footprint-machine-learning",
-        },
-        {
-          title: "iOS",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/Wallet6/CarbonWallet",
-        },
-        {
-          title: "Server",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/Wallet6/wallet6-server",
-        },
+      title: "Monthly challenges",
+      badges: [
+        { date: "2025-02-28", image: "/achievements/february-2025.png" },
+        { date: "2025-01-31", image: "/achievements/january-2025.png" },
+        { date: "2024-12-31", image: "/achievements/december-2024.png" },
+        { date: "2024-11-30", image: "/achievements/november-2024.png" },
+        { date: "2024-10-31", image: "/achievements/october-2024.png" },
       ],
     },
+  ],
+  credentials: {
+    certifications: [
+      {
+        title: "Full-Stack Web Development",
+        detail: "100xDevs",
+        href: "https://drive.google.com/file/d/1lTvywCGM0Ui8hLuIZ-KQbyBdQXeKf5ex/view",
+      },
+      {
+        title: "Database Management Systems",
+        detail: "Great Learning Academy",
+        href: "https://drive.google.com/file/d/1sWTk7mkqCyl0-ELFMfOffuZ_nc3sMM6t/view",
+      },
+      {
+        title: "Demystifying Networking",
+        detail: "NPTEL",
+        href: "https://drive.google.com/file/d/1xhKjhwkBZ6P_0c2yxIJNOnO0FY8A8p45/view",
+      },
+      { title: "The Basics of Google Cloud Compute", detail: "Google Cloud" },
+      { title: "CODERED 2.0", detail: "Python" },
+      { title: "Agile Way of Working", detail: "Workshop" },
+    ],
+    recognition: [
+      {
+        title: "PRIME IAS Academy UPSC-CSE Fellowship",
+        detail: "Fully funded scholarship co-sponsored by SRM University in 2024.",
+      },
+      {
+        title: "Technical Club Contributor",
+        detail: "Department of IoT & CSBS, SRM Institute of Science and Technology",
+      },
+    ],
+  },
+  articles: [
     {
-      title: "ETH Waterloo",
-      dates: "October 13th - 15th, 2017",
-      location: "Waterloo, Ontario",
+      title: "Designing Scalable Database Connections: How PgBouncer can Save Your System",
+      date: "2026-05-02",
       description:
-        "Developed a blockchain application for doctors and pharmacists to perform trustless transactions and prevent overdosage in patients.",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/eth-waterloo.png",
-      links: [
-        {
-          title: "Organization",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/ethdocnet",
-        },
-      ],
+        "A production connection-limit problem under real-time load, and how PgBouncer pooling on Linux stabilized PostgreSQL by reusing a smaller set of database connections.",
+      href: "https://medium.com/@sa_hilll94/designing-scalable-database-connections-how-pgbouncer-can-save-your-system-72d6e3aa78c2",
     },
     {
-      title: "Hack The North",
-      dates: "September 15th - 17th, 2017",
-      location: "Waterloo, Ontario",
+      title: "Travel-Book",
+      date: "2025-01-31",
       description:
-        "Developed a virtual reality application allowing users to see themselves in third person.",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/hack-the-north.png",
-      mlh: "https://s3.amazonaws.com/logged-assets/trust-badge/2017/white.svg",
-      links: [
-        {
-          title: "Streamer Source",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/justinmichaud/htn2017",
-        },
-        {
-          title: "Client Source",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/dillionverma/RTSPClient",
-        },
-      ],
+        "A walkthrough of Travel-Book, a MERN digital travel journal for documenting stories, photos, dates, and locations, then organizing and sharing them through profiles, maps, privacy controls, and offline support.",
+      href: "https://medium.com/@sa_hilll94/travel-book-d9435771e23e",
     },
     {
-      title: "Hack The 6ix",
-      dates: "August 26th - 27th, 2017",
-      location: "Toronto, Ontario",
+      title: "Travel-Book API Documentation",
+      date: "2025-01-31",
       description:
-        "Developed an open platform for people shipping items to same place to combine shipping costs and save money.",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/hack-the-6ix.jpg",
-      mlh: "https://s3.amazonaws.com/logged-assets/trust-badge/2017/white.svg",
-      links: [
-        {
-          title: "Source",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/ShareShip/ShareShip",
-        },
-        {
-          title: "Site",
-          icon: <Icons.globe className="h-4 w-4" />,
-          href: "https://share-ship.herokuapp.com/",
-        },
-      ],
+        "A practical API reference covering JWT authentication, user and profile flows, travel-story CRUD, search and filtering, public profiles, image uploads, health checks, data models, rate limits, and deployment.",
+      href: "https://travelbook-api-docs.devbysahil.com/travel-book-api-documentation",
     },
     {
-      title: "Stupid Hack Toronto",
-      dates: "July 23rd, 2017",
-      location: "Toronto, Ontario",
+      title: "Introduction to Express.js",
+      date: "2024-07-11",
       description:
-        "Developed a chrome extension which tracks which facebook profiles you have visited and immediately texts your girlfriend if you visited another girls page.",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/stupid-hackathon.png",
-      links: [
-        {
-          title: "Source",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/nsagirlfriend/nsagirlfriend",
-        },
-      ],
+        "A step-by-step beginner tutorial for setting up an Express.js server, defining a GET route, listening on port 3000, and testing the endpoint with Postman.",
+      href: "https://medium.com/@sa_hilll94/introduction-to-express-js-8ebdbd57c849",
     },
     {
-      title: "Global AI Hackathon - Toronto",
-      dates: "June 23rd - 25th, 2017",
-      location: "Toronto, Ontario",
+      title: "Procrastination or Consistency?",
+      date: "2024-03-09",
       description:
-        "Developed a python library which can be imported to any python game and change difficulty of the game based on real time emotion of player. Uses OpenCV and webcam for facial recognition, and a custom Machine Learning Model trained on a [Kaggle Emotion Dataset](https://www.kaggle.com/c/challenges-in-representation-learning-facial-expression-recognition-challenge/leaderboard) using [Tensorflow](https://www.tensorflow.org/Tensorflow) and [Keras](https://keras.io/). This project recieved 1st place prize at the Global AI Hackathon - Toronto and was also invited to demo at [NextAI Canada](https://www.nextcanada.com/next-ai).",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/global-ai-hackathon.jpg",
-      win: "1st Place Winner",
-      links: [
-        {
-          title: "Article",
-          icon: <Icons.globe className="h-4 w-4" />,
-          href: "https://syncedreview.com/2017/06/26/global-ai-hackathon-in-toronto/",
-        },
-        {
-          title: "Source",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/TinySamosas/",
-        },
-      ],
-    },
-    {
-      title: "McGill AI for Social Innovation Hackathon",
-      dates: "June 17th - 18th, 2017",
-      location: "Montreal, Quebec",
-      description:
-        "Developed realtime facial microexpression analyzer using AI",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/ai-for-social-good.jpg",
-      links: [],
-    },
-    {
-      title: "Open Source Circular Economy Days Hackathon",
-      dates: "June 10th, 2017",
-      location: "Toronto, Ontario",
-      description:
-        "Developed a custom admin interface for food waste startup <a href='http://genecis.co/'>Genecis</a> to manage their data and provide analytics.",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/open-source-circular-economy-days.jpg",
-      win: "1st Place Winner",
-      links: [
-        {
-          title: "Source",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/dillionverma/genecis",
-        },
-      ],
-    },
-    {
-      title: "Make School's Student App Competition 2017",
-      dates: "May 19th - 21st, 2017",
-      location: "International",
-      description: "Improved PocketDoc and submitted to online competition",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/make-school-hackathon.png",
-      win: "Top 10 Finalist | Honourable Mention",
-      links: [
-        {
-          title: "Medium Article",
-          icon: <Icons.globe className="h-4 w-4" />,
-          href: "https://medium.com/make-school/the-winners-of-make-schools-student-app-competition-2017-a6b0e72f190a",
-        },
-        {
-          title: "Devpost",
-          icon: <Icons.globe className="h-4 w-4" />,
-          href: "https://devpost.com/software/pocketdoc-react-native",
-        },
-        {
-          title: "YouTube",
-          icon: <Icons.youtube className="h-4 w-4" />,
-          href: "https://www.youtube.com/watch?v=XwFdn5Rmx68",
-        },
-        {
-          title: "Source",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/dillionverma/pocketdoc-react-native",
-        },
-      ],
-    },
-    {
-      title: "HackMining",
-      dates: "May 12th - 14th, 2017",
-      location: "Toronto, Ontario",
-      description: "Developed neural network to optimize a mining process",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/hack-mining.png",
-      links: [],
-    },
-    {
-      title: "Waterloo Equithon",
-      dates: "May 5th - 7th, 2017",
-      location: "Waterloo, Ontario",
-      description:
-        "Developed Pocketdoc, an app in which you take a picture of a physical wound, and the app returns common solutions or cures to the injuries or diseases.",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/waterloo-equithon.png",
-      links: [
-        {
-          title: "Devpost",
-          icon: <Icons.globe className="h-4 w-4" />,
-          href: "https://devpost.com/software/pocketdoc-react-native",
-        },
-        {
-          title: "YouTube",
-          icon: <Icons.youtube className="h-4 w-4" />,
-          href: "https://www.youtube.com/watch?v=XwFdn5Rmx68",
-        },
-        {
-          title: "Source",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/dillionverma/pocketdoc-react-native",
-        },
-      ],
-    },
-    {
-      title: "SpaceApps Waterloo",
-      dates: "April 28th - 30th, 2017",
-      location: "Waterloo, Ontario",
-      description:
-        "Developed Earthwatch, a web application which allows users in a plane to virtually see important points of interest about the world below them. They can even choose to fly away from their route and then fly back if they choose. Special thanks to CesiumJS for providing open source world and plane models.",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/space-apps.png",
-      links: [
-        {
-          title: "Source",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/dillionverma/earthwatch",
-        },
-      ],
-    },
-    {
-      title: "MHacks 9",
-      dates: "March 24th - 26th, 2017",
-      location: "Ann Arbor, Michigan",
-      description:
-        "Developed Super Graphic Air Traffic, a VR website made to introduce people to the world of air traffic controlling. This project was built completely using THREE.js as well as a node backend server.",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/mhacks-9.png",
-      mlh: "https://s3.amazonaws.com/logged-assets/trust-badge/2017/white.svg",
-      links: [
-        {
-          title: "Source",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/dillionverma/threejs-planes",
-        },
-      ],
-    },
-    {
-      title: "StartHacks I",
-      dates: "March 4th - 5th, 2017",
-      location: "Waterloo, Ontario",
-      description:
-        "Developed at StartHacks 2017, Recipic is a mobile app which allows you to take pictures of ingredients around your house, and it will recognize those ingredients using ClarifAI image recognition API and return possible recipes to make. Recipic recieved 1st place at the hackathon for best pitch and hack.",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/starthacks.png",
-      win: "1st Place Winner",
-      mlh: "https://s3.amazonaws.com/logged-assets/trust-badge/2017/white.svg",
-      links: [
-        {
-          title: "Source (Mobile)",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/mattBlackDesign/recipic-ionic",
-        },
-        {
-          title: "Source (Server)",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/mattBlackDesign/recipic-rails",
-        },
-      ],
-    },
-    {
-      title: "QHacks II",
-      dates: "February 3rd - 5th, 2017",
-      location: "Kingston, Ontario",
-      description:
-        "Developed a mobile game which enables city-wide manhunt with random lobbies",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/qhacks.png",
-      mlh: "https://s3.amazonaws.com/logged-assets/trust-badge/2017/white.svg",
-      links: [
-        {
-          title: "Source (Mobile)",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/dillionverma/human-huntr-react-native",
-        },
-        {
-          title: "Source (API)",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/mattBlackDesign/human-huntr-rails",
-        },
-      ],
-    },
-    {
-      title: "Terrible Hacks V",
-      dates: "November 26th, 2016",
-      location: "Waterloo, Ontario",
-      description:
-        "Developed a mock of Windows 11 with interesting notifications and functionality",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/terrible-hacks-v.png",
-      links: [
-        {
-          title: "Source",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/justinmichaud/TerribleHacks2016-Windows11",
-        },
-      ],
-    },
-    {
-      title: "Portal Hackathon",
-      dates: "October 29, 2016",
-      location: "Kingston, Ontario",
-      description:
-        "Developed an internal widget for uploading assignments using Waterloo's portal app",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/portal-hackathon.png",
-      links: [
-        {
-          title: "Source",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/UWPortalSDK/crowmark",
-        },
-      ],
+        "An exploration of procrastination as an emotional challenge, and how smaller consistent actions, habits, clear goals, discipline, and self-trust can make progress easier.",
+      href: "https://medium.com/@sa_hilll94/procrastination-or-consistency-5ec81aff1930",
     },
   ],
 } as const;

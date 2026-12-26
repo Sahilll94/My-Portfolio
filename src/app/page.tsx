@@ -1,129 +1,322 @@
-/* eslint-disable @next/next/no-img-element */
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { DATA } from "@/data/resume";
 import Link from "next/link";
+import Image from "next/image";
 import Markdown from "react-markdown";
 import ContactSection from "@/components/section/contact-section";
-import HackathonsSection from "@/components/section/hackathons-section";
+import HighlightsSection from "@/components/section/highlights-section";
 import ProjectsSection from "@/components/section/projects-section";
-import WorkSection from "@/components/section/work-section";
-import { ArrowUpRight } from "lucide-react";
+import WorkSection, { ExperienceRow } from "@/components/section/work-section";
+import EducationDetails from "@/components/section/education-details";
+import ResumeModal from "@/components/resume-modal";
+import { Accordion } from "@/components/ui/accordion";
+import SmoothScrollLink from "@/components/smooth-scroll-link";
 
 const BLUR_FADE_DELAY = 0.04;
+const SECTION_REVEAL_DELAY = 0.06;
+
+const SKILL_GROUPS = [
+  {
+    name: "Engineering",
+    skills: [
+      "Backend Engineering",
+      "Distributed Systems",
+      "System Design",
+      "Software Architecture",
+      "API Design",
+      "Security & Authentication",
+    ],
+  },
+  { name: "Languages", skills: ["TypeScript", "JavaScript", "Python", "C++", "SQL"] },
+  {
+    name: "Frontend",
+    skills: ["React.js", "Next.js", "React Native (Expo)", "Tailwind CSS", "Redux", "HTML/CSS"],
+  },
+  {
+    name: "Backend & Data",
+    skills: [
+      "Node.js",
+      "Express.js",
+      "FastAPI",
+      "Django / DRF",
+      "REST APIs",
+      "WebSockets",
+      "PostgreSQL",
+      "Redis",
+      "MongoDB",
+      "MySQL",
+      "Celery",
+      "Firebase / FCM",
+    ],
+  },
+  {
+    name: "Cloud & Infrastructure",
+    skills: [
+      "AWS",
+      "AWS EC2",
+      "AWS Lambda",
+      "AWS CLI",
+      "Docker",
+      "Linux",
+      "Shell / Bash",
+      "Nginx",
+      "PM2",
+      "PgBouncer",
+      "CI/CD",
+      "Vercel",
+    ],
+  },
+  {
+    name: "Tools & Collaboration",
+    skills: ["JWT / OAuth", "RBAC", "2FA / OTP", "Git", "GitHub", "GitHub Actions", "Postman", "Figma"],
+  },
+] as const;
+
+const SKILL_LOGOS: Record<string, string> = {
+  TypeScript: "/skills/typescript.svg",
+  JavaScript: "/skills/javascript.svg",
+  "C++": "/skills/cplusplus.svg",
+  "React.js": "/skills/react.svg",
+  "Next.js": "/skills/nextdotjs.svg",
+  "React Native (Expo)": "/skills/expo.svg",
+  "Tailwind CSS": "/skills/tailwindcss.svg",
+  Redux: "/skills/redux.svg",
+  "HTML/CSS": "/skills/html5.svg",
+  "Node.js": "/skills/nodedotjs.svg",
+  "Express.js": "/skills/express.svg",
+  FastAPI: "/skills/fastapi.svg",
+  "Django / DRF": "/skills/django.svg",
+  PostgreSQL: "/skills/postgresql.svg",
+  Redis: "/skills/redis.svg",
+  MongoDB: "/skills/mongodb.svg",
+  MySQL: "/skills/mysql.svg",
+  Celery: "/skills/celery.svg",
+  "Firebase / FCM": "/skills/firebase.svg",
+  AWS: "/skills/amazonwebservices.svg",
+  "AWS EC2": "/skills/amazonwebservices.svg",
+  "AWS Lambda": "/skills/amazonwebservices.svg",
+  "AWS CLI": "/skills/amazonwebservices.svg",
+  Docker: "/skills/docker.svg",
+  Linux: "/skills/linux.svg",
+  "Shell / Bash": "/skills/gnubash.svg",
+  Nginx: "/skills/nginx.svg",
+  PM2: "/skills/pm2.svg",
+  Vercel: "/skills/vercel.svg",
+  Git: "/skills/git.svg",
+  GitHub: "/skills/github.svg",
+  "GitHub Actions": "/skills/githubactions.svg",
+  Postman: "/skills/postman.svg",
+  Figma: "/skills/figma.svg",
+};
 
 export default function Page() {
   return (
     <main className="min-h-dvh flex flex-col gap-14 relative">
-      <section id="hero">
-        <div className="mx-auto w-full max-w-2xl space-y-8">
-          <div className="gap-2 gap-y-6 flex flex-col md:flex-row justify-between">
-            <div className="gap-2 flex flex-col order-2 md:order-1">
-              <BlurFadeText
-                delay={BLUR_FADE_DELAY}
-                className="text-3xl font-semibold tracking-tighter sm:text-4xl lg:text-5xl"
-                yOffset={8}
-                text={`Hi, I'm ${DATA.name.split(" ")[0]}`}
-              />
-              <BlurFadeText
-                className="text-muted-foreground max-w-[600px] md:text-lg lg:text-xl"
-                delay={BLUR_FADE_DELAY}
-                text={DATA.description}
-              />
+      <div className="portfolio-overview">
+        <section id="hero" className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1 sm:gap-y-2">
+          <BlurFadeText
+            delay={BLUR_FADE_DELAY}
+            className="text-3xl font-semibold tracking-tighter sm:text-[44px] sm:leading-[48px]"
+            yOffset={8}
+            text={`Hi, I'm ${DATA.name.split(" ")[0]}`}
+          />
+          <BlurFade delay={BLUR_FADE_DELAY * 2} className="col-start-2 row-span-2 row-start-1 sm:row-end-4">
+            <Avatar className="size-20 rounded-full border bg-muted/20 shadow-lg ring-4 ring-muted sm:size-28 md:size-32">
+              <AvatarImage alt={DATA.name} src={DATA.avatarUrl} className="object-contain" />
+              <AvatarFallback>{DATA.initials}</AvatarFallback>
+            </Avatar>
+          </BlurFade>
+          <BlurFadeText
+            className="text-[15px] leading-5 text-muted-foreground sm:text-lg sm:leading-[26px]"
+            delay={BLUR_FADE_DELAY * 2}
+            text={DATA.description}
+          />
+          <BlurFade delay={BLUR_FADE_DELAY * 3} className="col-span-full sm:col-span-1">
+            <div className="flex flex-wrap items-center gap-2 pt-1 sm:gap-3">
+              <ResumeModal />
+              <SmoothScrollLink
+                href="#projects"
+                className="inline-flex h-9 items-center justify-center rounded-lg border border-border px-4 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                Explore projects
+              </SmoothScrollLink>
             </div>
-            <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2">
-              <Avatar className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted">
-                <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
-                <AvatarFallback>{DATA.initials}</AvatarFallback>
-              </Avatar>
+          </BlurFade>
+        </section>
+        <section id="about">
+          <div className="flex min-h-0 flex-col gap-y-2">
+            <BlurFade inView delay={SECTION_REVEAL_DELAY}>
+              <h2 className="text-xl font-bold">About</h2>
+            </BlurFade>
+            <BlurFade inView delay={SECTION_REVEAL_DELAY * 2}>
+              <div className="prose max-w-full text-pretty font-sans text-[15px] leading-[22px] text-muted-foreground dark:prose-invert">
+                <Markdown>
+                  {DATA.summary}
+                </Markdown>
+              </div>
             </BlurFade>
           </div>
-        </div>
-      </section>
-      <section id="about">
-        <div className="flex min-h-0 flex-col gap-y-4">
-          <BlurFade delay={BLUR_FADE_DELAY * 3}>
-            <h2 className="text-xl font-bold">About</h2>
-          </BlurFade>
-          <BlurFade delay={BLUR_FADE_DELAY * 4}>
-            <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
-              <Markdown>
-                {DATA.summary}
-              </Markdown>
-            </div>
-          </BlurFade>
-        </div>
-      </section>
-      <section id="work">
-        <div className="flex min-h-0 flex-col gap-y-6">
-          <BlurFade delay={BLUR_FADE_DELAY * 5}>
-            <h2 className="text-xl font-bold">Work Experience</h2>
-          </BlurFade>
-          <BlurFade delay={BLUR_FADE_DELAY * 6}>
-            <WorkSection />
-          </BlurFade>
-        </div>
-      </section>
+        </section>
+        <section id="experience">
+          <div className="flex min-h-0 flex-col gap-y-3">
+            <BlurFade inView delay={SECTION_REVEAL_DELAY}>
+              <h2 className="text-xl font-bold">Work Experience</h2>
+            </BlurFade>
+            <BlurFade inView delay={SECTION_REVEAL_DELAY * 2}>
+              <WorkSection />
+            </BlurFade>
+          </div>
+        </section>
+      </div>
       <section id="education">
         <div className="flex min-h-0 flex-col gap-y-6">
-          <BlurFade delay={BLUR_FADE_DELAY * 7}>
+          <BlurFade inView delay={SECTION_REVEAL_DELAY}>
             <h2 className="text-xl font-bold">Education</h2>
           </BlurFade>
-          <div className="flex flex-col gap-8">
+          <Accordion type="single" collapsible className="grid w-full grid-cols-1 gap-[var(--role-gap,1.5rem)]">
             {DATA.education.map((education, index) => (
               <BlurFade
                 key={education.school}
-                delay={BLUR_FADE_DELAY * 8 + index * 0.05}
+                inView
+                delay={SECTION_REVEAL_DELAY * 2 + index * 0.05}
               >
-                <Link
-                  href={education.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-x-3 justify-between group"
-                >
-                  <div className="flex items-center gap-x-3 flex-1 min-w-0">
-                    {education.logoUrl ? (
-                      <img
-                        src={education.logoUrl}
-                        alt={education.school}
-                        className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border overflow-hidden object-contain flex-none"
+                <ExperienceRow
+                  entry={{
+                    company: education.school,
+                    logoUrl: education.logoUrl,
+                    title: education.degree,
+                    start: education.start,
+                    end: education.end,
+                    description: (
+                      <EducationDetails
+                        specialization={education.specialization}
+                        campus={education.campus}
+                        cgpa={education.cgpa}
+                        aggregate={education.aggregate}
+                        overview={education.overview}
+                        coursework={education.coursework}
+                        academicHighlights={education.academicHighlights}
                       />
-                    ) : (
-                      <div className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border bg-muted flex-none" />
-                    )}
-                    <div className="flex-1 min-w-0 flex flex-col gap-0.5">
-                      <div className="font-semibold leading-none flex items-center gap-2">
-                        {education.school}
-                        <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" aria-hidden />
-                      </div>
-                      <div className="font-sans text-sm text-muted-foreground">
-                        {education.degree}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-1 text-xs tabular-nums text-muted-foreground text-right flex-none">
-                    <span>
-                      {education.start} - {education.end}
-                    </span>
-                  </div>
-                </Link>
+                    ),
+                  }}
+                />
               </BlurFade>
             ))}
-          </div>
+          </Accordion>
+        </div>
+      </section>
+      <section id="open-source">
+        <div className="flex min-h-0 flex-col gap-y-6">
+          <BlurFade inView delay={SECTION_REVEAL_DELAY}>
+            <div>
+              <h2 className="text-xl font-bold">Open Source Contributions</h2>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Project administration, contributor collaboration, and practical open-source learning.
+              </p>
+            </div>
+          </BlurFade>
+          <BlurFade inView delay={SECTION_REVEAL_DELAY * 2}>
+            <WorkSection entries={DATA.openSource} />
+          </BlurFade>
+        </div>
+      </section>
+      <section id="leadership">
+        <div className="flex min-h-0 flex-col gap-y-6">
+          <BlurFade inView delay={SECTION_REVEAL_DELAY}>
+            <div>
+              <h2 className="text-xl font-bold">Campus Leadership &amp; Involvement</h2>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Technical leadership and design contributions through student communities at SRM IST.
+              </p>
+            </div>
+          </BlurFade>
+          <BlurFade inView delay={SECTION_REVEAL_DELAY * 2}>
+            <WorkSection entries={DATA.leadership} />
+          </BlurFade>
+        </div>
+      </section>
+      <section id="additional-experience">
+        <div className="flex min-h-0 flex-col gap-y-6">
+          <BlurFade inView delay={SECTION_REVEAL_DELAY}>
+            <div>
+              <h2 className="text-xl font-bold">Additional Experience</h2>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Selected training that strengthened my engineering foundation.
+              </p>
+            </div>
+          </BlurFade>
+          <BlurFade inView delay={SECTION_REVEAL_DELAY * 2}>
+            <WorkSection entries={DATA.additional} />
+          </BlurFade>
+        </div>
+      </section>
+      <section id="milestones">
+        <div className="flex min-h-0 flex-col gap-y-6">
+          <BlurFade inView delay={SECTION_REVEAL_DELAY}>
+            <div>
+              <h2 className="text-xl font-bold">Defence &amp; Personal Milestones</h2>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Experiences that reflect discipline, resilience, and commitment beyond engineering.
+              </p>
+            </div>
+          </BlurFade>
+          <BlurFade inView delay={SECTION_REVEAL_DELAY * 2}>
+            <WorkSection entries={DATA.milestones} />
+          </BlurFade>
         </div>
       </section>
       <section id="skills">
         <div className="flex min-h-0 flex-col gap-y-4">
-          <BlurFade delay={BLUR_FADE_DELAY * 9}>
+          <BlurFade inView delay={SECTION_REVEAL_DELAY}>
             <h2 className="text-xl font-bold">Skills</h2>
           </BlurFade>
-          <div className="flex flex-wrap gap-2">
-            {DATA.skills.map((skill, id) => (
-              <BlurFade key={skill.name} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
-                <div className="border bg-background border-border ring-2 ring-border/20 rounded-xl h-8 w-fit px-4 flex items-center gap-2">
-                  {skill.icon && <skill.icon className="size-4 rounded overflow-hidden object-contain" />}
-                  <span className="text-foreground text-sm font-medium">{skill.name}</span>
+          <div className="flex flex-col divide-y divide-border/60">
+            {SKILL_GROUPS.map((group, groupId) => (
+              <BlurFade
+                key={group.name}
+                inView
+                delay={SECTION_REVEAL_DELAY * 2 + groupId * 0.05}
+                className="grid gap-2 py-4 first:pt-0 last:pb-0 sm:grid-cols-[10rem_minmax(0,1fr)] sm:items-start sm:gap-5"
+              >
+                <h3 className="pt-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                  {group.name}
+                </h3>
+                <div className="flex min-w-0 flex-wrap gap-2">
+                  {group.skills.map((skillName) => {
+                    const skill = DATA.skills.find((item) => item.name === skillName);
+
+                    if (!skill) return null;
+
+                    return (
+                      <span
+                        key={skill.name}
+                        className="inline-flex min-h-8 max-w-full items-center gap-2 rounded-xl border border-border bg-background px-3.5 py-1.5 ring-1 ring-border/20 transition-colors hover:bg-accent"
+                      >
+                        {"icon" in skill && skill.icon ? (
+                          <span className="inline-flex size-4 shrink-0 items-center justify-center rounded-sm bg-white p-0.5">
+                            <skill.icon className="size-full object-contain" />
+                          </span>
+                        ) : SKILL_LOGOS[skill.name] ? (
+                          <span className="inline-flex size-4 shrink-0 items-center justify-center rounded-sm bg-white p-0.5">
+                            <Image
+                              src={SKILL_LOGOS[skill.name]}
+                              alt=""
+                              aria-hidden="true"
+                              width={16}
+                              height={16}
+                              sizes="16px"
+                              className="size-full object-contain"
+                            />
+                          </span>
+                        ) : null}
+                        <span className="break-words text-sm font-medium text-foreground">
+                          {skill.name}
+                        </span>
+                      </span>
+                    );
+                  })}
                 </div>
               </BlurFade>
             ))}
@@ -131,17 +324,17 @@ export default function Page() {
         </div>
       </section>
       <section id="projects">
-        <BlurFade delay={BLUR_FADE_DELAY * 11}>
+        <BlurFade inView>
           <ProjectsSection />
         </BlurFade>
       </section>
-      <section id="hackathons">
-        <BlurFade delay={BLUR_FADE_DELAY * 13}>
-          <HackathonsSection />
+      <section id="highlights">
+        <BlurFade inView>
+          <HighlightsSection />
         </BlurFade>
       </section>
       <section id="contact">
-        <BlurFade delay={BLUR_FADE_DELAY * 16}>
+        <BlurFade inView>
           <ContactSection />
         </BlurFade>
       </section>

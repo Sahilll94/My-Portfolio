@@ -1,27 +1,41 @@
-/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import Markdown from "react-markdown";
+
+function ProjectPreview({ title }: { title: string }) {
+  return (
+    <div className="flex h-48 w-full items-end bg-linear-to-br from-muted via-background to-muted p-4">
+      <span className="rounded-lg border border-border/70 bg-background/85 px-3 py-2 text-sm font-semibold shadow-sm backdrop-blur">
+        {title}
+      </span>
+    </div>
+  );
+}
 
 function ProjectImage({ src, alt }: { src: string; alt: string }) {
   const [imageError, setImageError] = useState(false);
 
   if (!src || imageError) {
-    return <div className="w-full h-48 bg-muted" />;
+    return <ProjectPreview title={alt} />;
   }
 
   return (
-    <img
-      src={src}
-      alt={alt}
-      className="w-full h-48 object-cover"
-      onError={() => setImageError(true)}
-    />
+    <div className="relative h-48 w-full">
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        sizes="(max-width: 640px) 100vw, 400px"
+        className="object-cover"
+        onError={() => setImageError(true)}
+      />
+    </div>
   );
 }
 
@@ -29,7 +43,7 @@ interface Props {
   title: string;
   href?: string;
   description: string;
-  dates: string;
+  dates?: string;
   tags: readonly string[];
   link?: string;
   image?: string;
@@ -71,6 +85,7 @@ export function ProjectCard({
           {video ? (
             <video
               src={video}
+              poster={image || undefined}
               autoPlay
               loop
               muted
@@ -80,7 +95,7 @@ export function ProjectCard({
           ) : image ? (
             <ProjectImage src={image} alt={title} />
           ) : (
-            <div className="w-full h-48 bg-muted" />
+            <ProjectPreview title={title} />
           )}
         </Link>
         {links && links.length > 0 && (
@@ -109,7 +124,7 @@ export function ProjectCard({
         <div className="flex items-start justify-between gap-2">
           <div className="flex flex-col gap-1">
             <h3 className="font-semibold">{title}</h3>
-            <time className="text-xs text-muted-foreground">{dates}</time>
+            {dates && <time className="text-xs text-muted-foreground">{dates}</time>}
           </div>
           <Link
             href={href || "#"}

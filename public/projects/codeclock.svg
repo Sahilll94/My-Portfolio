@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">CodeClock browser time dashboard</title>
+  <desc id="desc">A browser extension dashboard showing website time usage and productivity insights.</desc>
+  <defs>
+    <linearGradient id="page" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#e2e8f0"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#06b6d4"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#0f172a" flood-opacity=".18"/></filter>
+  </defs>
+  <rect width="1200" height="675" rx="28" fill="url(#page)"/>
+  <rect x="28" y="28" width="1144" height="619" rx="22" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="28" y="28" width="1144" height="66" rx="22" fill="#111827"/><path d="M28 72h1144v22H28z" fill="#111827"/>
+  <circle cx="65" cy="61" r="9" fill="#fb7185"/><circle cx="94" cy="61" r="9" fill="#facc15"/><circle cx="123" cy="61" r="9" fill="#4ade80"/>
+  <rect x="182" y="45" width="550" height="32" rx="16" fill="#1f2937"/><circle cx="205" cy="61" r="6" fill="#22d3ee"/>
+  <text x="224" y="67" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="16">CodeClock — browser time insights</text>
+  <rect x="70" y="135" width="1060" height="468" rx="20" fill="#f8fafc"/>
+  <rect x="102" y="168" width="610" height="397" rx="18" fill="#0f172a" filter="url(#shadow)"/>
+  <text x="140" y="218" fill="#f8fafc" font-family="Arial, sans-serif" font-size="24" font-weight="700">CodeClock</text>
+  <text x="140" y="248" fill="#94a3b8" font-family="Arial, sans-serif" font-size="16">Today&apos;s browsing summary</text>
+  <circle cx="302" cy="360" r="118" fill="none" stroke="#273449" stroke-width="22"/>
+  <circle cx="302" cy="360" r="118" fill="none" stroke="url(#accent)" stroke-width="22" stroke-linecap="round" stroke-dasharray="482 740" transform="rotate(-90 302 360)"/>
+  <text x="302" y="354" text-anchor="middle" fill="#f8fafc" font-family="Arial, sans-serif" font-size="42" font-weight="700">4h 26m</text>
+  <text x="302" y="382" text-anchor="middle" fill="#94a3b8" font-family="Arial, sans-serif" font-size="16">tracked today</text>
+  <rect x="455" y="306" width="208" height="58" rx="14" fill="#172033"/><circle cx="483" cy="335" r="8" fill="#a78bfa"/>
+  <text x="505" y="331" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="15">Most visited</text><text x="505" y="352" fill="#f8fafc" font-family="Arial, sans-serif" font-size="17" font-weight="700">VS Code</text>
+  <rect x="455" y="382" width="208" height="58" rx="14" fill="#172033"/><circle cx="483" cy="411" r="8" fill="#22d3ee"/>
+  <text x="505" y="407" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="15">Focus score</text><text x="505" y="428" fill="#f8fafc" font-family="Arial, sans-serif" font-size="17" font-weight="700">86 / 100</text>
+  <rect x="455" y="458" width="208" height="54" rx="14" fill="#7c3aed"/><text x="559" y="492" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="17" font-weight="700">Chrome extension</text>
+  <rect x="752" y="168" width="345" height="397" rx="18" fill="#fff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="790" y="220" fill="#0f172a" font-family="Arial, sans-serif" font-size="21" font-weight="700">Website activity</text>
+  <text x="790" y="248" fill="#64748b" font-family="Arial, sans-serif" font-size="15">Local usage logs</text>
+  <path d="M790 470V302M790 470h260" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M808 442 C842 415 850 392 878 405 S916 350 944 370 S981 323 1008 344 S1028 297 1050 310" fill="none" stroke="#8b5cf6" stroke-width="6" stroke-linecap="round"/>
+  <path d="M808 442 C842 415 850 392 878 405 S916 350 944 370 S981 323 1008 344 S1028 297 1050 310 V470 H808Z" fill="#8b5cf6" fill-opacity=".12"/>
+  <text x="790" y="520" fill="#64748b" font-family="Arial, sans-serif" font-size="14">Chrome Storage • privacy-first tracking</text>
+</svg>

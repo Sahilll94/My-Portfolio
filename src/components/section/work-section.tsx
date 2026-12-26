@@ -1,87 +1,182 @@
-/* eslint-disable @next/next/no-img-element */
 "use client";
-import { useState } from "react";
+
+import Image from "next/image";
+import { useState, type ReactNode } from "react";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import ResumeEntryHeader from "@/components/resume-entry-header";
+import { PdfModal } from "@/components/resume-modal";
 import { DATA } from "@/data/resume";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+type Employer = {
+  company: string;
+  logoUrl: string;
+};
+
+type Role = {
+  title: string;
+  start: string;
+  end?: string;
+  dateLabel?: string;
+  highlight?: string;
+  pdfUrl?: string;
+  pdfTitle?: string;
+  pdfLabel?: string;
+};
+
+type SingleRole = Employer & Role & { description: ReactNode };
+type CareerRole = Role & {
+  employmentType: string;
+  description: ReactNode;
+};
+
+type Career = Employer & {
+  location: string;
+  href: string;
+  roles: readonly [CareerRole, CareerRole, ...CareerRole[]];
+};
+
+type ExperienceRow = Employer & Role & {
+  description: ReactNode;
+};
+
+interface WorkSectionProps {
+  entries?: readonly (Career | SingleRole)[];
+}
+
 function LogoImage({ src, alt }: { src: string; alt: string }) {
   const [imageError, setImageError] = useState(false);
+  const fallbackLabel = alt
+    .split(/\s+/)
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 3)
+    .toUpperCase();
 
   if (!src || imageError) {
     return (
-      <div className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border bg-muted flex-none" />
+      <span
+        aria-hidden
+        className="flex size-8 flex-none items-center justify-center rounded-full border border-border bg-muted text-[9px] font-semibold tracking-wide text-muted-foreground shadow ring-2 ring-border md:size-10"
+      >
+        {fallbackLabel}
+      </span>
     );
   }
 
   return (
-    <img
-      src={src}
-      alt={alt}
-      className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border overflow-hidden object-contain flex-none"
-      onError={() => setImageError(true)}
-    />
+    <span className="relative isolate flex size-8 flex-none items-center justify-center rounded-full border border-slate-200 bg-white shadow ring-2 ring-border md:size-10">
+      <span className="absolute inset-1 flex items-center justify-center overflow-hidden rounded-full bg-white">
+        <Image
+          src={src}
+          alt={alt}
+          width={40}
+          height={40}
+          sizes="40px"
+          className="size-full object-contain p-0.5"
+          onError={() => setImageError(true)}
+        />
+      </span>
+    </span>
   );
 }
 
-export default function WorkSection() {
+export function ExperienceRow({ entry }: { entry: ExperienceRow }) {
   return (
-    <Accordion type="single" collapsible className="w-full grid gap-6">
-      {DATA.work.map((work) => (
-        <AccordionItem
-          key={work.company}
-          value={work.company}
-          className="w-full border-b-0 grid gap-2"
-        >
-          <AccordionTrigger className="hover:no-underline p-0 cursor-pointer transition-colors rounded-none group [&>svg]:hidden">
-            <div className="flex items-center gap-x-3 justify-between w-full text-left">
-              <div className="flex items-center gap-x-3 flex-1 min-w-0">
-                <LogoImage src={work.logoUrl} alt={work.company} />
-                <div className="flex-1 min-w-0 gap-0.5 flex flex-col">
-                  <div className="font-semibold leading-none flex items-center gap-2">
-                    {work.company}
-                    <span className="relative inline-flex items-center w-3.5 h-3.5">
-                      <ChevronRight
-                        className={cn(
-                          "absolute h-3.5 w-3.5 shrink-0 text-muted-foreground stroke-2 transition-all duration-300 ease-out",
-                          "translate-x-0 opacity-0",
-                          "group-hover:translate-x-1 group-hover:opacity-100",
-                          "group-data-[state=open]:opacity-0 group-data-[state=open]:translate-x-0"
-                        )}
-                      />
-                      <ChevronDown
-                        className={cn(
-                          "absolute h-3.5 w-3.5 shrink-0 text-muted-foreground stroke-2 transition-all duration-200",
-                          "opacity-0 rotate-0",
-                          "group-data-[state=open]:opacity-100 group-data-[state=open]:rotate-180"
-                        )}
-                      />
-                    </span>
-                  </div>
-                  <div className="font-sans text-sm text-muted-foreground">
-                    {work.title}
-                  </div>
-                </div>
-              </div>
-              <div className="flex items-center gap-1 text-xs tabular-nums text-muted-foreground text-right flex-none">
-                <span>
-                  {work.start} - {work.end ?? "Present"}
-                </span>
-              </div>
-            </div>
-          </AccordionTrigger>
-          <AccordionContent className="p-0 ml-13 text-xs sm:text-sm text-muted-foreground">
-            {work.description}
-          </AccordionContent>
-        </AccordionItem>
+    <AccordionItem
+      value={`${entry.company}-${entry.title}-${entry.start}`}
+      className="grid w-full min-w-0 grid-cols-1 gap-2 border-b-0"
+    >
+      <AccordionTrigger className="group min-w-0 cursor-pointer rounded-none p-0 hover:no-underline">
+        <span className="w-full min-w-0 text-left">
+          <ResumeEntryHeader
+            logo={<LogoImage src={entry.logoUrl} alt={entry.company} />}
+            subtitle={entry.title}
+            start={entry.start}
+            end={entry.end}
+            dateLabel={entry.dateLabel}
+          >
+            <span>{entry.company}</span>
+            <span className="relative inline-flex size-3.5 flex-none items-center">
+              <ChevronRight
+                aria-hidden
+                className={cn(
+                  "absolute size-3.5 shrink-0 text-muted-foreground stroke-2 transition-all duration-300 ease-out",
+                  "translate-x-0 opacity-0",
+                  "group-hover:translate-x-1 group-hover:opacity-100",
+                  "group-data-[state=open]:translate-x-0 group-data-[state=open]:opacity-0",
+                )}
+              />
+              <ChevronDown
+                aria-hidden
+                className={cn(
+                  "absolute size-3.5 shrink-0 text-muted-foreground stroke-2 transition-all duration-200",
+                  "rotate-0 opacity-0",
+                  "group-data-[state=open]:rotate-180 group-data-[state=open]:opacity-100",
+                )}
+              />
+            </span>
+          </ResumeEntryHeader>
+          {entry.highlight && (
+            <span className="mt-1 block text-[13px] font-medium leading-[18px] text-foreground sm:ml-11 sm:text-sm sm:leading-5 md:ml-13">
+              {entry.highlight}
+            </span>
+          )}
+        </span>
+      </AccordionTrigger>
+      <AccordionContent className="p-0 text-[13px] leading-5 text-muted-foreground sm:ml-11 sm:text-sm md:ml-13">
+        <div>{entry.description}</div>
+        {entry.pdfUrl && (
+          <div className="pt-3">
+            <PdfModal
+              file={entry.pdfUrl}
+              title={entry.pdfTitle ?? "Certificate"}
+              buttonLabel={entry.pdfLabel ?? "View certificate"}
+            />
+          </div>
+        )}
+      </AccordionContent>
+    </AccordionItem>
+  );
+}
+
+function flattenEntries(entries: readonly (Career | SingleRole)[]): ExperienceRow[] {
+  return entries.flatMap((entry) => {
+    if (!("roles" in entry)) {
+      return [entry];
+    }
+
+    return entry.roles.map((role) => ({
+      company: entry.company,
+      logoUrl: entry.logoUrl,
+      title: role.title,
+      start: role.start,
+      end: role.end,
+      dateLabel: role.dateLabel,
+      highlight: role.highlight,
+      pdfUrl: role.pdfUrl,
+      pdfTitle: role.pdfTitle,
+      pdfLabel: role.pdfLabel,
+      description: role.description,
+    }));
+  });
+}
+
+export default function WorkSection({ entries = DATA.work }: WorkSectionProps) {
+  return (
+    <Accordion type="single" collapsible className="grid w-full grid-cols-1 gap-[var(--role-gap,1.5rem)]">
+      {flattenEntries(entries).map((entry) => (
+        <ExperienceRow
+          key={`${entry.company}-${entry.title}-${entry.start}`}
+          entry={entry}
+        />
       ))}
     </Accordion>
   );
 }
-
