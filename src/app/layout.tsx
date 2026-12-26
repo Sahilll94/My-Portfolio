@@ -10,17 +10,40 @@ import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
   title: {
-    default: DATA.name,
+    default: `${DATA.name} | Software Development Engineer`,
     template: `%s | ${DATA.name}`,
   },
   description: DATA.description,
+  applicationName: "Dev by Sahil",
+  authors: [{ name: DATA.name, url: DATA.url }],
+  creator: DATA.name,
+  publisher: DATA.name,
+  keywords: [
+    "Sahil",
+    "Software Development Engineer",
+    "Backend Engineering",
+    "Distributed Systems",
+    "Real-time Platforms",
+    "AI-enabled Products",
+  ],
+  alternates: {
+    canonical: DATA.url,
+  },
   openGraph: {
-    title: `${DATA.name}`,
+    title: `${DATA.name} | Software Development Engineer`,
     description: DATA.description,
     url: DATA.url,
-    siteName: `${DATA.name}`,
+    siteName: "Dev by Sahil",
     locale: "en_IN",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Sahil - Software Development Engineer building backend and distributed systems",
+      },
+    ],
   },
   robots: {
     index: true,
@@ -34,8 +57,16 @@ export const metadata: Metadata = {
     },
   },
   twitter: {
-    title: `${DATA.name}`,
+    title: `${DATA.name} | Software Development Engineer`,
+    description: DATA.description,
     card: "summary_large_image",
+    images: [
+      {
+        url: "/opengraph-image",
+        alt: "Sahil - Software Development Engineer building backend and distributed systems",
+      },
+    ],
+    creator: "@sa_hilll94",
   },
 };
 

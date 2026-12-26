@@ -635,10 +635,113 @@ export const DATA = {
         detail: "NPTEL",
         href: "https://drive.google.com/file/d/1xhKjhwkBZ6P_0c2yxIJNOnO0FY8A8p45/view",
       },
-      { title: "The Basics of Google Cloud Compute", detail: "Google Cloud" },
       { title: "CODERED 2.0", detail: "Python" },
       { title: "Agile Way of Working", detail: "Workshop" },
     ],
+    googleSkills: {
+      profile: "https://www.skills.google/public_profiles/29368754-c08e-42ce-b1f0-8a5b482d385f",
+      groups: [
+        {
+          title: "Cloud infrastructure",
+          badges: [
+            {
+              id: "6277634",
+              label: "Security",
+              title: "Understanding Google Cloud Security and Operations",
+              earned: "2023-11-23",
+            },
+            {
+              id: "6256757",
+              label: "Infrastructure",
+              title: "Infrastructure and Application Modernization with Google Cloud",
+              earned: "2023-11-22",
+            },
+            {
+              id: "4311131",
+              label: "Compute",
+              title: "The Basics of Google Cloud Compute",
+              earned: "2023-07-14",
+            },
+          ],
+        },
+        {
+          title: "Apps & AI",
+          badges: [
+            {
+              id: "4270333",
+              label: "App Engine",
+              title: "App Engine: 3 Ways",
+              earned: "2023-07-10",
+            },
+            {
+              id: "6256475",
+              label: "Gen AI",
+              title: "Introduction to Generative AI",
+              earned: "2023-11-22",
+            },
+            {
+              id: "6256409",
+              label: "LLMs",
+              title: "Introduction to Large Language Models",
+              earned: "2023-11-22",
+            },
+          ],
+        },
+        {
+          title: "Development & data",
+          badges: [
+            {
+              id: "4270666",
+              label: "Go",
+              title: "Getting Started with Go on Google Cloud",
+              earned: "2023-07-10",
+            },
+            {
+              id: "6256687",
+              label: "Data",
+              title: "Innovating with Data and Google Cloud",
+              earned: "2023-11-22",
+            },
+            {
+              id: "6256589",
+              label: "Digital",
+              title: "Digital Transformation with Google Cloud",
+              earned: "2023-11-22",
+            },
+            {
+              id: "4420927",
+              label: "AppDev",
+              title: "Level 1: AppDev and Infrastructure",
+              earned: "2023-07-25",
+            },
+          ],
+        },
+        {
+          title: "Deprecated",
+          deprecated: true,
+          badges: [
+            {
+              id: "6256502",
+              label: "Responsible AI",
+              title: "Introduction to Responsible AI",
+              earned: "2023-11-22",
+            },
+            {
+              id: "4420494",
+              label: "Networking",
+              title: "Networking Fundamentals on Google Cloud",
+              earned: "2023-07-25",
+            },
+            {
+              id: "4452999",
+              label: "Trivia",
+              title: "Qwiklabs Trivia July 2023",
+              earned: "2023-07-27",
+            },
+          ],
+        },
+      ],
+    },
     recognition: [
       {
         title: "PRIME IAS Academy UPSC-CSE Fellowship",
