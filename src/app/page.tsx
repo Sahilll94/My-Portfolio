@@ -1,10 +1,7 @@
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { DATA } from "@/data/resume";
-import Link from "next/link";
 import Image from "next/image";
-import Markdown from "react-markdown";
 import ContactSection from "@/components/section/contact-section";
 import HighlightsSection from "@/components/section/highlights-section";
 import ProjectsSection from "@/components/section/projects-section";
@@ -112,8 +109,54 @@ const SKILL_LOGOS: Record<string, string> = {
 };
 
 export default function Page() {
+  const jsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": `${DATA.url}/#person`,
+        name: DATA.name,
+        url: DATA.url,
+        image: `${DATA.url}${DATA.avatarUrl}`,
+        jobTitle: "Software Development Engineer",
+        description: DATA.description,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Chennai",
+          addressCountry: "IN",
+        },
+        sameAs: Object.values(DATA.contact.social)
+          .map((social) => social.url)
+          .filter((url) => !url.startsWith("mailto:")),
+        knowsAbout: DATA.skills.map((skill) => skill.name),
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${DATA.url}/#website`,
+        url: DATA.url,
+        name: "Dev by Sahil",
+        description: DATA.description,
+        publisher: { "@id": `${DATA.url}/#person` },
+        inLanguage: "en-IN",
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": `${DATA.url}/#profile`,
+        url: DATA.url,
+        name: `${DATA.name} | Software Development Engineer`,
+        mainEntity: { "@id": `${DATA.url}/#person` },
+        isPartOf: { "@id": `${DATA.url}/#website` },
+      },
+    ],
+  }).replace(/</g, "\\u003c");
+
   return (
     <main className="min-h-dvh flex flex-col gap-14 relative">
+      <script
+        type="application/ld+json"
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: jsonLd }}
+      />
       <div className="portfolio-overview">
         <section id="hero" className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1 sm:gap-y-2">
           <BlurFadeText
@@ -123,10 +166,15 @@ export default function Page() {
             text={`Hi, I'm ${DATA.name.split(" ")[0]}`}
           />
           <BlurFade delay={BLUR_FADE_DELAY * 2} className="col-start-2 row-span-2 row-start-1 sm:row-end-4">
-            <Avatar className="size-20 rounded-full border bg-muted/20 shadow-lg ring-4 ring-muted sm:size-28 md:size-32">
-              <AvatarImage alt={DATA.name} src={DATA.avatarUrl} className="object-contain" />
-              <AvatarFallback>{DATA.initials}</AvatarFallback>
-            </Avatar>
+            <Image
+              src={DATA.avatarUrl}
+              alt={DATA.name}
+              width={128}
+              height={128}
+              sizes="(min-width: 768px) 128px, (min-width: 640px) 112px, 80px"
+              preload
+              className="size-20 rounded-full border bg-muted/20 object-contain shadow-lg ring-4 ring-muted sm:size-28 md:size-32"
+            />
           </BlurFade>
           <BlurFadeText
             className="text-[15px] leading-5 text-muted-foreground sm:text-lg sm:leading-[26px]"
@@ -135,7 +183,7 @@ export default function Page() {
           />
           <BlurFade delay={BLUR_FADE_DELAY * 3} className="col-span-full sm:col-span-1">
             <div className="flex flex-wrap items-center gap-2 pt-1 sm:gap-3">
-              <ResumeModal />
+              <ResumeModal file={DATA.resumeUrl} />
               <SmoothScrollLink
                 href="#projects"
                 className="inline-flex h-9 items-center justify-center rounded-lg border border-border px-4 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -151,11 +199,9 @@ export default function Page() {
               <h2 className="text-xl font-bold">About</h2>
             </BlurFade>
             <BlurFade inView delay={SECTION_REVEAL_DELAY * 2}>
-              <div className="prose max-w-full text-pretty font-sans text-[15px] leading-[22px] text-muted-foreground dark:prose-invert">
-                <Markdown>
-                  {DATA.summary}
-                </Markdown>
-              </div>
+              <p className="text-pretty text-[15px] leading-[22px] text-muted-foreground">
+                {DATA.summary}
+              </p>
             </BlurFade>
           </div>
         </section>
@@ -165,7 +211,7 @@ export default function Page() {
               <h2 className="text-xl font-bold">Work Experience</h2>
             </BlurFade>
             <BlurFade inView delay={SECTION_REVEAL_DELAY * 2}>
-              <WorkSection />
+              <WorkSection entries={DATA.work} />
             </BlurFade>
           </div>
         </section>

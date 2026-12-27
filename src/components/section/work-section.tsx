@@ -10,7 +10,6 @@ import {
 } from "@/components/ui/accordion";
 import ResumeEntryHeader from "@/components/resume-entry-header";
 import { PdfModal } from "@/components/resume-modal";
-import { DATA } from "@/data/resume";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -47,7 +46,7 @@ type ExperienceRow = Employer & Role & {
 };
 
 interface WorkSectionProps {
-  entries?: readonly (Career | SingleRole)[];
+  entries: readonly (Career | SingleRole)[];
 }
 
 function LogoImage({ src, alt }: { src: string; alt: string }) {
@@ -76,9 +75,8 @@ function LogoImage({ src, alt }: { src: string; alt: string }) {
         <Image
           src={src}
           alt={alt}
-          width={40}
-          height={40}
-          sizes="40px"
+          width={32}
+          height={32}
           className="size-full object-contain p-0.5"
           onError={() => setImageError(true)}
         />
@@ -168,7 +166,7 @@ function flattenEntries(entries: readonly (Career | SingleRole)[]): ExperienceRo
   });
 }
 
-export default function WorkSection({ entries = DATA.work }: WorkSectionProps) {
+export default function WorkSection({ entries }: WorkSectionProps) {
   return (
     <Accordion type="single" collapsible className="grid w-full grid-cols-1 gap-[var(--role-gap,1.5rem)]">
       {flattenEntries(entries).map((entry) => (

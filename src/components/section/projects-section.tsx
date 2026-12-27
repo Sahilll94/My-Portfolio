@@ -1,8 +1,6 @@
-import BlurFade from "@/components/magicui/blur-fade";
 import { ProjectCard } from "@/components/project-card";
 import { DATA } from "@/data/resume";
 
-const BLUR_FADE_DELAY = 0.04;
 const PROJECT_CATEGORY_ORDER = [
     "Full-stack Products",
     "AI & Machine Learning",
@@ -60,23 +58,18 @@ export default function ProjectsSection() {
                                     <div className="h-px flex-1 bg-border/70" />
                                 </div>
                                 <div className="grid auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-2">
-                                    {projects.map((project, projectId) => (
-                                        <BlurFade
+                                    {projects.map((project) => (
+                                        <ProjectCard
                                             key={project.title}
-                                            delay={BLUR_FADE_DELAY * 12 + categoryId * 0.08 + projectId * 0.05}
-                                            className="h-full"
-                                        >
-                                            <ProjectCard
-                                                href={project.href}
-                                                title={project.title}
-                                                description={project.description}
-                                                dates={optionalString("dates" in project ? project.dates : undefined)}
-                                                tags={project.technologies}
-                                                image={optionalString("image" in project ? project.image : undefined)}
-                                                video={optionalString("video" in project ? project.video : undefined)}
-                                                links={project.links}
-                                            />
-                                        </BlurFade>
+                                            href={project.href}
+                                            title={project.title}
+                                            description={project.description}
+                                            dates={optionalString("dates" in project ? project.dates : undefined)}
+                                            tags={project.technologies}
+                                            image={project.image}
+                                            video={optionalString("video" in project ? project.video : undefined)}
+                                            links={project.links}
+                                        />
                                     ))}
                                 </div>
                             </section>
