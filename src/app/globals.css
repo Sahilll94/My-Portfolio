@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "pdfjs-dist/web/pdf_viewer.css";
 @plugin "@tailwindcss/typography";
 
 .portfolio-overview {
@@ -28,7 +27,7 @@
     row-gap: 0.25rem;
   }
 
-  .portfolio-overview #about .prose {
+  .portfolio-overview #about p {
     font-size: 0.875rem;
     line-height: 1.25rem;
   }

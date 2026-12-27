@@ -17,11 +17,15 @@ export function MediaContainer({
         <img
           src={src}
           alt={alt}
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover object-center max-w-full max-h-full"
         />
       ) : (
         <video
           src={src}
+          preload="none"
+          playsInline
           className="w-full h-full object-cover object-center max-w-full max-h-full"
           controls
         />

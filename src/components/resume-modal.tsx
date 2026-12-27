@@ -4,7 +4,6 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Download, Eye, FileText, Minus, Plus, X } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useLayoutEffect, useRef, useState } from "react";
-import { DATA } from "@/data/resume";
 
 const loadPdfViewer = () => import("./resume-pdf-viewer");
 const ResumePdfViewer = dynamic(loadPdfViewer, { ssr: false });
@@ -288,10 +287,10 @@ export function PdfModal({ file, title, buttonLabel, downloadLabel }: PdfModalPr
   );
 }
 
-export default function ResumeModal() {
+export default function ResumeModal({ file }: { file: string }) {
   return (
     <PdfModal
-      file={DATA.resumeUrl}
+      file={file}
       title="Sahil's resume"
       buttonLabel="View resume"
       downloadLabel="resume"

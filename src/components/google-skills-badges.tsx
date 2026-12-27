@@ -67,7 +67,7 @@ function BadgeGroups({ items }: { items: readonly Group[] }) {
                   label={badge.label}
                   date={badge.earned}
                   dateLabel={earnedMonth.format(new Date(badge.earned))}
-                  image={`/badges/google/${badge.id}.png`}
+                  image={`/badges/google/${badge.id}.webp`}
                   verificationUrl={`${profile}/badges/${badge.id}`}
                   deprecated={"deprecated" in group && group.deprecated}
                 >

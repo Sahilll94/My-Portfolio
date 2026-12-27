@@ -24,7 +24,7 @@ const toBase64 = (bytes: Uint8Array) => {
 };
 
 const loadAvatar = async () => {
-  const relativePath = DATA.avatarUrl.replace(/^[/\\]+/, "");
+  const relativePath = "profile_photo_clean.png";
   const candidatePaths = [
     join(process.cwd(), "public", relativePath),
     join(process.cwd(), "portfolio", "public", relativePath),
@@ -43,7 +43,8 @@ const loadAvatar = async () => {
     throw new Error(`Unable to load avatar asset: ${relativePath}`);
   }
 
-  return `data:image/png;base64,${toBase64(asset)}`;
+  const mimeType = relativePath.toLowerCase().endsWith(".webp") ? "image/webp" : "image/png";
+  return `data:${mimeType};base64,${toBase64(asset)}`;
 };
 
 export default async function Image() {

@@ -16,7 +16,7 @@ export const DATA = {
     "Software Development Engineer building scalable backend and distributed systems, real-time platforms, and AI-enabled products.",
   summary:
     "I am a Computer Science and Engineering graduate and Software Development Engineer building production-grade backend systems, financial platforms, and AI-enabled products. I work across Django/DRF, FastAPI, Node.js, PostgreSQL, Redis, WebSockets, React, Next.js, Docker, Linux, AWS, and CI/CD. I enjoy turning complex requirements into secure, resilient, and practical products, from real-time workflows to end-to-end user experiences. Alongside engineering, I contribute to open source and support developer communities.",
-  avatarUrl: "/profile_photo_clean.png",
+  avatarUrl: "/profile_photo_clean.webp",
   resumeUrl: "/sahil-resume.pdf",
   skills: [
     { name: "Backend Engineering" },
@@ -121,7 +121,7 @@ export const DATA = {
       href: "https://www.pinsec.ai/",
       badges: [],
       location: "Chennai, India",
-      logoUrl: "/pinsec-icon.png",
+      logoUrl: "/pinsec-icon.webp",
       roles: [
         {
           title: "Software Development Engineer",
@@ -150,7 +150,7 @@ export const DATA = {
       badges: [],
       location: "Bengaluru, India",
       title: "Project Engineer Intern",
-      logoUrl: "/kalvium-icon.png",
+      logoUrl: "/kalvium-icon.webp",
       start: "May 2025",
       end: "December 2025",
       highlight:
@@ -164,7 +164,7 @@ export const DATA = {
       badges: [],
       location: "Chennai, India",
       title: "Technical (Software Development)",
-      logoUrl: "/dhobig-icon.png",
+      logoUrl: "/dhobig-icon.webp",
       start: "February 2025",
       end: "April 2025",
       highlight:
@@ -180,7 +180,7 @@ export const DATA = {
       badges: [],
       location: "India",
       title: "Project Admin",
-      logoUrl: "/gssoc-icon.png",
+      logoUrl: "/gssoc-icon.webp",
       start: "June 2025",
       end: "October 2025",
       description: (
@@ -206,7 +206,7 @@ export const DATA = {
       badges: [],
       location: "Bhopal, India",
       title: "Winter of Code - Project Admin",
-      logoUrl: "/vit-bhopal-icon.jpg",
+      logoUrl: "/vit-bhopal-icon.webp",
       dateLabel: "January 15, 2026",
       start: "January 2026",
       end: "January 2026",
@@ -224,7 +224,7 @@ export const DATA = {
       badges: [],
       location: "SRM IST, Chennai",
       title: "Technical Head",
-      logoUrl: "/codezilla-icon.png",
+      logoUrl: "/codezilla-icon.webp",
       start: "June 2024",
       end: "May 2025",
       description:
@@ -236,7 +236,7 @@ export const DATA = {
       badges: [],
       location: "SRM IST, Chennai",
       title: "Design Team Member",
-      logoUrl: "/codezilla-icon.png",
+      logoUrl: "/codezilla-icon.webp",
       start: "March 2023",
       end: "June 2024",
       description:
@@ -248,7 +248,7 @@ export const DATA = {
       badges: [],
       location: "SRM IST, Chennai",
       title: "Design Team Member",
-      logoUrl: "/companies/gdsc.png",
+      logoUrl: "/companies/gdsc.webp",
       start: "October 2023",
       end: "January 2024",
       description:
@@ -262,7 +262,7 @@ export const DATA = {
       badges: [],
       location: "Kanpur, India",
       title: "Winter Trainee - Python for Data Science",
-      logoUrl: "/iit-kanpur-icon.png",
+      logoUrl: "/iit-kanpur-icon.webp",
       start: "December 2023",
       end: "February 2024",
       description:
@@ -274,7 +274,7 @@ export const DATA = {
       school: "SRM Institute of Science and Technology",
       href: "https://www.srmist.edu.in/",
       degree: "B.Tech. in Computer Science and Engineering",
-      logoUrl: "/srmist-icon.png",
+      logoUrl: "/srmist-icon.webp",
       start: "June 2022",
       end: "May 2026",
       specialization: "Internet of Things (IoT)",
@@ -338,7 +338,7 @@ export const DATA = {
           icon: <BookOpenText className="size-3" />,
         },
       ],
-      image: "/projects/travel-book.png",
+      image: "/projects/previews/travel-book.webp",
       video: "/videos/travel-book.webm",
     },
     {
@@ -360,6 +360,7 @@ export const DATA = {
           icon: <Icons.globe className="size-3" />,
         },
       ],
+      image: "/projects/previews/stock-market-portfolio-tracker.webp",
       video: "/videos/stock-market-portfolio-tracker.webm",
     },
     {
@@ -381,6 +382,7 @@ export const DATA = {
           icon: <Icons.globe className="size-3" />,
         },
       ],
+      image: "/projects/previews/article-app.webp",
       video: "/videos/article-app.webm",
     },
     {
@@ -402,6 +404,7 @@ export const DATA = {
           icon: <Icons.globe className="size-3" />,
         },
       ],
+      image: "/projects/previews/eld-trip-planner.webp",
       video: "/videos/eld-trip-planner.webm",
     },
     {
@@ -423,7 +426,7 @@ export const DATA = {
           icon: <Icons.globe className="size-3" />,
         },
       ],
-      image: "/projects/rajasthan-leap.png",
+      image: "/projects/previews/rajasthan-leap.webp",
       video: "/videos/rajasthan-leap.webm",
     },
     {
@@ -445,6 +448,7 @@ export const DATA = {
           icon: <Icons.globe className="size-3" />,
         },
       ],
+      image: "/projects/previews/ai-fitness-coach.webp",
       video: "/videos/ai-fitness-coach.webm",
     },
     {
@@ -466,6 +470,7 @@ export const DATA = {
           icon: <Icons.globe className="size-3" />,
         },
       ],
+      image: "/projects/previews/movie-recommendation-system.webp",
       video: "/videos/movie-recommendation-system.webm",
     },
     {
@@ -487,6 +492,7 @@ export const DATA = {
           icon: <Icons.globe className="size-3" />,
         },
       ],
+      image: "/projects/previews/crop-recommendation-system.webp",
       video: "/videos/crop-recommendation-system.webm",
     },
     {
@@ -524,7 +530,7 @@ export const DATA = {
           icon: <Icons.globe className="size-3" />,
         },
       ],
-      image: "/projects/writeright.png",
+      image: "/projects/writeright.webp",
     },
     {
       title: "CodeClock",
@@ -566,7 +572,7 @@ export const DATA = {
           icon: <Icons.globe className="size-3" />,
         },
       ],
-      image: "/projects/devtrack.png",
+      image: "/projects/devtrack.webp",
     },
     {
       title: "Codezilla Club Website",
@@ -587,6 +593,7 @@ export const DATA = {
           icon: <Icons.globe className="size-3" />,
         },
       ],
+      image: "/projects/previews/codezilla-club.webp",
       video: "/videos/codezilla-club.webm",
     },
   ],
@@ -601,20 +608,20 @@ export const DATA = {
     {
       title: "Practice milestones",
       badges: [
-        { days: 100, date: "2025-07-20", image: "/achievements/100-days-2025.png" },
-        { days: 50, date: "2025-02-20", image: "/achievements/50-days-2025.png" },
-        { days: 100, date: "2024-11-27", image: "/achievements/100-days-2024.png" },
-        { days: 50, date: "2024-10-07", image: "/achievements/50-days-2024.png" },
+        { days: 100, date: "2025-07-20", image: "/achievements/100-days-2025.webp" },
+        { days: 50, date: "2025-02-20", image: "/achievements/50-days-2025.webp" },
+        { days: 100, date: "2024-11-27", image: "/achievements/100-days-2024.webp" },
+        { days: 50, date: "2024-10-07", image: "/achievements/50-days-2024.webp" },
       ],
     },
     {
       title: "Monthly challenges",
       badges: [
-        { date: "2025-02-28", image: "/achievements/february-2025.png" },
-        { date: "2025-01-31", image: "/achievements/january-2025.png" },
-        { date: "2024-12-31", image: "/achievements/december-2024.png" },
-        { date: "2024-11-30", image: "/achievements/november-2024.png" },
-        { date: "2024-10-31", image: "/achievements/october-2024.png" },
+        { date: "2025-02-28", image: "/achievements/february-2025.webp" },
+        { date: "2025-01-31", image: "/achievements/january-2025.webp" },
+        { date: "2024-12-31", image: "/achievements/december-2024.webp" },
+        { date: "2024-11-30", image: "/achievements/november-2024.webp" },
+        { date: "2024-10-31", image: "/achievements/october-2024.webp" },
       ],
     },
   ],

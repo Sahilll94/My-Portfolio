@@ -4,9 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
-import { useState } from "react";
-import Markdown from "react-markdown";
+import { useEffect, useRef, useState } from "react";
 
 function ProjectPreview({ title }: { title: string }) {
   return (
@@ -31,11 +29,64 @@ function ProjectImage({ src, alt }: { src: string; alt: string }) {
         src={src}
         alt={alt}
         fill
-        sizes="(max-width: 640px) 100vw, 400px"
+        sizes="(min-width: 640px) 304px, calc(100vw - 32px)"
+        unoptimized={src.endsWith(".webp")}
         className="object-cover"
         onError={() => setImageError(true)}
       />
     </div>
+  );
+}
+
+function ProjectVideo({ src }: { src: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const video = ref.current;
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (!video || connection?.saveData || !("IntersectionObserver" in window)) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+
+    const syncPlayback = () => {
+      if (!visible || reducedMotion.matches || document.hidden) {
+        video.pause();
+        return;
+      }
+      if (!video.hasAttribute("src")) video.src = src;
+      video.play().catch(() => setReady(false));
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncPlayback();
+    });
+    observer.observe(video);
+    reducedMotion.addEventListener("change", syncPlayback);
+    document.addEventListener("visibilitychange", syncPlayback);
+
+    return () => {
+      observer.disconnect();
+      reducedMotion.removeEventListener("change", syncPlayback);
+      document.removeEventListener("visibilitychange", syncPlayback);
+      video.pause();
+    };
+  }, [src]);
+
+  return (
+    <video
+      ref={ref}
+      aria-hidden="true"
+      preload="none"
+      loop
+      muted
+      playsInline
+      onPlaying={() => setReady(true)}
+      onError={() => setReady(false)}
+      className={cn("absolute inset-0 size-full object-cover motion-safe:transition-opacity", !ready && "opacity-0")}
+    />
   );
 }
 
@@ -45,7 +96,6 @@ interface Props {
   description: string;
   dates?: string;
   tags: readonly string[];
-  link?: string;
   image?: string;
   video?: string;
   links?: readonly {
@@ -62,7 +112,6 @@ export function ProjectCard({
   description,
   dates,
   tags,
-  link,
   image,
   video,
   links,
@@ -76,37 +125,24 @@ export function ProjectCard({
       )}
     >
       <div className="relative shrink-0">
-        <Link
+        <a
           href={href || "#"}
           target="_blank"
           rel="noopener noreferrer"
-          className="block"
+          className="relative block"
+          aria-label={title}
         >
-          {video ? (
-            <video
-              src={video}
-              poster={image || undefined}
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="w-full h-48 object-cover"
-            />
-          ) : image ? (
-            <ProjectImage src={image} alt={title} />
-          ) : (
-            <ProjectPreview title={title} />
-          )}
-        </Link>
+          <ProjectImage src={image ?? ""} alt={title} />
+          {video && <ProjectVideo key={video} src={video} />}
+        </a>
         {links && links.length > 0 && (
           <div className="absolute top-2 right-2 flex flex-wrap gap-2">
             {links.map((link, idx) => (
-              <Link
+              <a
                 href={link.href}
                 key={idx}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
               >
                 <Badge
                   className="flex items-center gap-1.5 text-xs bg-black text-white hover:bg-black/90"
@@ -115,7 +151,7 @@ export function ProjectCard({
                   {link.icon}
                   {link.type}
                 </Badge>
-              </Link>
+              </a>
             ))}
           </div>
         )}
@@ -126,7 +162,7 @@ export function ProjectCard({
             <h3 className="font-semibold">{title}</h3>
             {dates && <time className="text-xs text-muted-foreground">{dates}</time>}
           </div>
-          <Link
+          <a
             href={href || "#"}
             target="_blank"
             rel="noopener noreferrer"
@@ -134,11 +170,11 @@ export function ProjectCard({
             aria-label={`Open ${title}`}
           >
             <ArrowUpRight className="h-4 w-4" aria-hidden />
-          </Link>
+          </a>
         </div>
-        <div className="text-xs flex-1 prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
-          <Markdown>{description}</Markdown>
-        </div>
+        <p className="text-xs flex-1 text-pretty leading-relaxed text-muted-foreground">
+          {description}
+        </p>
         {tags && tags.length > 0 && (
           <div className="flex flex-wrap gap-1 mt-auto">
             {tags.map((tag) => (
