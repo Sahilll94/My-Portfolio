@@ -14,7 +14,7 @@
 <p align="center">
   <a href="https://devbysahil.com/"><strong>devbysahil.com</strong></a>
   &nbsp;|&nbsp;
-  <a href="https://devbysahil.com/sahil-resume.pdf">Resume (PDF)</a>
+  <a href="https://devbysahil.com/resume">Resume</a>
   &nbsp;|&nbsp;
   <a href="https://www.linkedin.com/in/sahilll94/">LinkedIn</a>
   &nbsp;|&nbsp;
