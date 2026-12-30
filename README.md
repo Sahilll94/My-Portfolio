@@ -84,6 +84,13 @@ Software Development Intern (Feb 2025–Apr 2025)
 | Infrastructure | Linux, AWS EC2, Docker, Nginx, PgBouncer, GitLab CI/CD |
 | AI engineering | Ollama, Gemma, Qwen, LoRA/PEFT, STT/TTS |
 
+## Coding profiles
+
+- [LeetCode](https://leetcode.com/u/sa_hilll94/)
+- [CodeChef](https://www.codechef.com/users/sa_hilll94)
+- [GeeksforGeeks](https://www.geeksforgeeks.org/profile/sa_hilll94)
+- [Code360 (Coding Ninjas)](https://www.naukri.com/code360/profile/Sahilll)
+
 ## About this repository
 
 This repository contains the source code for my personal portfolio, including experience, education, projects, credentials, technical articles and a downloadable resume.

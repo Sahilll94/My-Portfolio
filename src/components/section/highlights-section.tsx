@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import ArticleList from "@/components/article-list";
+import CodingPractice from "@/components/coding-practice";
 import GoogleSkillsBadges from "@/components/google-skills-badges";
 import LeetCodeBadge from "@/components/leetcode-badge";
 import { DATA } from "@/data/resume";
@@ -31,51 +31,11 @@ export default function HighlightsSection() {
       </div>
 
       <div className="grid gap-4">
-        <Link
-          href={DATA.leetcode.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`${highlightCard} group grid items-center gap-4 transition-colors hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-offset-4 sm:grid-cols-[2fr_3fr] sm:gap-5`}
-        >
-          <div className="space-y-4 sm:space-y-5">
-            <div className="flex items-baseline gap-2 whitespace-nowrap">
-              <h3 className="font-semibold">LeetCode</h3>
-              <span className="text-sm text-muted-foreground">@{DATA.leetcode.username}</span>
-            </div>
-            <p className="flex items-center gap-3 sm:block">
-              <span className="block text-4xl font-semibold tracking-tighter sm:text-5xl">
-                {DATA.leetcode.solved}
-              </span>
-              <span className="block text-sm font-medium sm:mt-2 sm:text-base">
-                Problems solved
-                <span className="block text-sm font-normal text-muted-foreground">
-                  across coding platforms
-                </span>
-              </span>
-            </p>
-            <span className="inline-flex h-9 items-center gap-2 rounded-lg bg-black px-4 text-sm font-medium text-white transition-opacity group-hover:opacity-90 dark:bg-white dark:text-black">
-              View profile
-              <ArrowUpRight className="size-3.5" aria-hidden />
-            </span>
-          </div>
-          <div className="min-w-0">
-            {(["light", "dark"] as const).map((theme) => (
-              <Image
-                key={theme}
-                src={`${DATA.leetcode.statsImage}&theme=${theme}`}
-                alt="LeetCode problems solved by difficulty and activity over the last 52 weeks"
-                width={500}
-                height={320}
-                className={`h-auto w-full rounded-lg ${theme === "dark" ? "hidden dark:block" : "dark:hidden"}`}
-                unoptimized
-              />
-            ))}
-          </div>
-        </Link>
+        <CodingPractice />
 
         <div className={highlightCard}>
           <div className="flex items-baseline justify-between gap-2">
-            <h3 className="font-semibold">Coding achievements</h3>
+            <h3 className="font-semibold">LeetCode achievements</h3>
             <span className="shrink-0 text-sm text-muted-foreground">
               {badgeCount} badges
             </span>

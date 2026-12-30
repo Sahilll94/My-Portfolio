@@ -597,12 +597,40 @@ export const DATA = {
       video: "/videos/codezilla-club.webm",
     },
   ],
-  leetcode: {
-    username: "sa_hilll94",
-    solved: "400+",
-    href: "https://leetcode.com/u/sa_hilll94/",
-    statsImage:
+  codingPractice: {
+    checkedOn: "30 December 2026",
+    leetcodeStatsImage:
       "https://leetcard.jacoblin.cool/sa_hilll94?font=Encode%20Sans%20Semi%20Expanded&ext=heatmap",
+    platforms: [
+      {
+        name: "LeetCode",
+        username: "sa_hilll94",
+        href: "https://leetcode.com/u/sa_hilll94/",
+        solved: 318,
+        summary: "110 easy · 181 medium · 27 hard",
+      },
+      {
+        name: "CodeChef",
+        username: "sa_hilll94",
+        href: "https://www.codechef.com/users/sa_hilll94",
+        solved: 126,
+        summary: "11 contests · rating 1,010",
+      },
+      {
+        name: "GeeksforGeeks",
+        username: "sa_hilll94",
+        href: "https://www.geeksforgeeks.org/profile/sa_hilll94",
+        solved: null,
+        summary: "Coding score requires sign-in",
+      },
+      {
+        name: "Code360 (Coding Ninjas)",
+        username: "Sahilll",
+        href: "https://www.naukri.com/code360/profile/Sahilll",
+        solved: 52,
+        summary: "50 easy · 2 moderate",
+      },
+    ],
   },
   achievements: [
     {
