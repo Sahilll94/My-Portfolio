@@ -609,8 +609,8 @@ export const DATA = {
         color: "#E5A000",
         username: "sa_hilll94",
         href: "https://leetcode.com/u/sa_hilll94/",
-        solved: 318,
-        summary: "110 easy · 181 medium · 27 hard",
+        solved: 320,
+        summary: "111 easy · 182 medium · 27 hard",
       },
       {
         name: "CodeChef",
