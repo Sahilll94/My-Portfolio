@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/accordion";
 import ResumeEntryHeader from "@/components/resume-entry-header";
 import { PdfModal } from "@/components/resume-modal";
-import { ChevronDown, ChevronRight } from "lucide-react";
+import { ArrowUpRight, ChevronDown, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type Employer = {
@@ -27,6 +27,7 @@ type Role = {
   pdfUrl?: string;
   pdfTitle?: string;
   pdfLabel?: string;
+  links?: readonly { label: string; href: string }[];
 };
 
 type SingleRole = Employer & Role & { description: ReactNode };
@@ -128,6 +129,22 @@ export function ExperienceRow({ entry }: { entry: ExperienceRow }) {
           )}
         </span>
       </AccordionTrigger>
+      {entry.links && entry.links.length > 0 && (
+        <div className="flex flex-wrap gap-2 sm:ml-11 md:ml-13">
+          {entry.links.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex min-h-9 items-center gap-1.5 rounded-lg border bg-background px-3 py-1.5 text-xs font-medium transition-colors hover:border-primary/40 hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 sm:text-sm"
+            >
+              {link.label}
+              <ArrowUpRight className="size-3.5 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground" aria-hidden />
+            </a>
+          ))}
+        </div>
+      )}
       <AccordionContent className="p-0 text-[13px] leading-5 text-muted-foreground sm:ml-11 sm:text-sm md:ml-13">
         <div>{entry.description}</div>
         {entry.pdfUrl && (
@@ -161,6 +178,7 @@ function flattenEntries(entries: readonly (Career | SingleRole)[]): ExperienceRo
       pdfUrl: role.pdfUrl,
       pdfTitle: role.pdfTitle,
       pdfLabel: role.pdfLabel,
+      links: role.links,
       description: role.description,
     }));
   });
