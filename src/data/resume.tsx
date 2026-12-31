@@ -127,6 +127,7 @@ export const DATA = {
           title: "Software Development Engineer",
           employmentType: "Full-time",
           start: "April 2026",
+          links: [{ label: "Ira – Advisory Platform", href: "https://ira.pinsec.ai/" }],
           highlight:
             "Built an end-to-end B2C wealth platform | 7-stage KYC-to-Account Aggregator workflow | LLM and multilingual speech orchestration",
           description:
@@ -137,6 +138,7 @@ export const DATA = {
           employmentType: "Internship",
           start: "December 2025",
           end: "April 2026",
+          links: [{ label: "Quant Dashboard", href: "https://dashboard.pinsec.ai/" }],
           highlight:
             "Built a real-time quant trading dashboard with live P&L tracking across 40+ strategies | WebSockets and Redis Pub/Sub for real-time positions | 2FA, RBAC, async exports, and Linux/Nginx deployments",
           description:
@@ -597,12 +599,44 @@ export const DATA = {
       video: "/videos/codezilla-club.webm",
     },
   ],
-  leetcode: {
-    username: "sa_hilll94",
-    solved: "400+",
-    href: "https://leetcode.com/u/sa_hilll94/",
-    statsImage:
+  codingPractice: {
+    checkedOn: "30–31 December 2026",
+    leetcodeStatsImage:
       "https://leetcard.jacoblin.cool/sa_hilll94?font=Encode%20Sans%20Semi%20Expanded&ext=heatmap",
+    platforms: [
+      {
+        name: "LeetCode",
+        color: "#E5A000",
+        username: "sa_hilll94",
+        href: "https://leetcode.com/u/sa_hilll94/",
+        solved: 320,
+        summary: "111 easy · 182 medium · 27 hard",
+      },
+      {
+        name: "CodeChef",
+        color: "#996A4D",
+        username: "sa_hilll94",
+        href: "https://www.codechef.com/users/sa_hilll94",
+        solved: 126,
+        summary: "11 contests · rating 1,010",
+      },
+      {
+        name: "GeeksforGeeks",
+        color: "#24945B",
+        username: "sa_hilll94",
+        href: "https://www.geeksforgeeks.org/profile/sa_hilll94?tab=activity",
+        solved: 72,
+        summary: "Score 231 · 42 POTDs solved",
+      },
+      {
+        name: "Code360 (Coding Ninjas)",
+        color: "#597CE9",
+        username: "Sahilll",
+        href: "https://www.naukri.com/code360/profile/Sahilll",
+        solved: 52,
+        summary: "50 easy · 2 moderate",
+      },
+    ],
   },
   achievements: [
     {

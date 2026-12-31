@@ -51,8 +51,8 @@ A few of the applications featured on the portfolio. Select a preview to visit t
 Software Development Engineer (Apr 2026–Present)  
 Full Stack Development Intern (Dec 2025–Apr 2026)
 
-- Developed a real-time Quant Dashboard for quantitative research, development and trading operations, with strategy-level and client-level MTM, performance analytics and Redis Pub/Sub-powered WebSockets.
-- Built backend services for Ira, a digital wealth-management platform, covering KYC/KRA onboarding, DigiLocker, e-signatures and Account Aggregator integrations.
+- Developed a real-time [Quant Dashboard](https://dashboard.pinsec.ai/) for quantitative research, development and trading operations, with strategy-level and client-level MTM, performance analytics and Redis Pub/Sub-powered WebSockets.
+- Built backend services for [Ira](https://ira.pinsec.ai/), a digital wealth-management platform, covering KYC/KRA onboarding, DigiLocker, e-signatures and Account Aggregator integrations.
 - Integrated multilingual speech-to-text, text-to-speech and local LLMs, and implemented authentication, access control and production deployments.
 
 **Kalvium | Bengaluru, India**  
@@ -83,6 +83,13 @@ Software Development Intern (Feb 2025–Apr 2025)
 | Databases and real-time systems | PostgreSQL, MongoDB, MySQL, Redis, WebSockets |
 | Infrastructure | Linux, AWS EC2, Docker, Nginx, PgBouncer, GitLab CI/CD |
 | AI engineering | Ollama, Gemma, Qwen, LoRA/PEFT, STT/TTS |
+
+## Coding profiles
+
+- [LeetCode](https://leetcode.com/u/sa_hilll94/)
+- [CodeChef](https://www.codechef.com/users/sa_hilll94)
+- [GeeksforGeeks](https://www.geeksforgeeks.org/profile/sa_hilll94?tab=activity)
+- [Code360 (Coding Ninjas)](https://www.naukri.com/code360/profile/Sahilll)
 
 ## About this repository
 
