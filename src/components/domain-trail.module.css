@@ -1,0 +1,97 @@
+.scene {
+  display: none;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Reserve the full 42rem content column plus a gutter on either side. */
+@media screen and (min-width: 76rem) and (min-height: 30rem) and (prefers-reduced-motion: no-preference) {
+  .scene { display: block; }
+}
+
+.lane {
+  position: absolute;
+  inset: 0 auto 0 1.5rem;
+  width: calc(50% - 24rem);
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.lane:nth-child(2) {
+  left: auto;
+  right: 1.5rem;
+}
+
+.snake {
+  position: absolute;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: max-content;
+  font: 600 15px/1.2 ui-monospace, monospace;
+  color: var(--muted-foreground);
+  animation: drift 40s linear infinite -5s;
+}
+
+/* The two lanes alternate so only one wordmark is on screen at a time. */
+.lane:nth-child(2) .snake {
+  animation-delay: -25s;
+}
+
+.snake > * {
+  animation: ripple 2.2s ease-in-out infinite alternate;
+  animation-delay: calc(var(--step) * -0.24s);
+}
+
+.snake i {
+  background: currentColor;
+  border-radius: 50%;
+  width: 4px;
+  height: 4px;
+}
+
+.snake i:first-child { opacity: .35; }
+.snake i:nth-child(2) { opacity: .65; width: 6px; height: 6px; }
+.snake i:nth-child(3) { width: 8px; height: 8px; margin-right: 4px; }
+
+.snake b {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  margin-left: 3px;
+  width: 18px;
+  height: 15px;
+  border-radius: 50% 65% 65% 50%;
+  background: #3b82f6;
+}
+
+.snake b::before, .snake b::after {
+  content: "";
+  width: 3px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+}
+
+.scene[data-paused="true"] .snake,
+.scene[data-paused="true"] .snake > * {
+  animation-play-state: paused;
+}
+
+@keyframes ripple {
+  from { transform: translateY(-8px); }
+  to { transform: translateY(8px); }
+}
+
+@keyframes drift {
+  0% { transform: translate(-100%, 19vh) rotate(-7deg); opacity: 0; }
+  9% { transform: translate(5px, 14vh) rotate(-3deg); opacity: .72; }
+  21% { transform: translate(calc(100cqw - 100% - 5px), 32vh) rotate(9deg); opacity: .72; }
+  32% { transform: translate(5px, 55vh) rotate(-6deg); opacity: .72; }
+  41% { transform: translate(calc(100cqw - 100% - 5px), 68vh) rotate(7deg); opacity: .72; }
+  50%, 100% { transform: translate(100cqw, 74vh) rotate(0deg); opacity: 0; }
+}
