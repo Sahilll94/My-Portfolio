@@ -3,7 +3,8 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { PwaProvider } from "@/components/pwa-provider";
 import "./globals.css";
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 
@@ -15,6 +16,12 @@ export const metadata: Metadata = {
   },
   description: DATA.description,
   applicationName: "Dev by Sahil",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    title: "Dev by Sahil",
+    statusBarStyle: "default",
+  },
   authors: [{ name: DATA.name, url: DATA.url }],
   creator: DATA.name,
   publisher: DATA.name,
@@ -77,6 +84,17 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#191919" },
+  ],
+  colorScheme: "light dark",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -90,23 +108,25 @@ export default function RootLayout({
         )}
       >
         <ThemeProvider attribute="class" defaultTheme="light">
-          <TooltipProvider delayDuration={0}>
-            <div className="absolute inset-x-0 top-0 z-0 h-[100px] overflow-hidden [body:has(.portfolio-overview)_&]:h-[clamp(2rem,calc(20svh-9rem),6.25rem)]">
-              <FlickeringGrid
-                className="h-full w-full"
-                squareSize={2}
-                gridGap={2}
-                style={{
-                  maskImage: "linear-gradient(to bottom, black, transparent)",
-                  WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",
-                }}
-              />
-            </div>
-            <div className="relative z-10 mx-auto max-w-2xl px-4 pt-12 pb-24 has-[.portfolio-overview]:pt-0 sm:px-6 sm:pt-24 sm:has-[.portfolio-overview]:pt-0">
-              {children}
-            </div>
-            <Navbar />
-          </TooltipProvider>
+          <PwaProvider>
+            <TooltipProvider delayDuration={0}>
+              <div className="absolute inset-x-0 top-0 z-0 h-[100px] overflow-hidden [body:has(.portfolio-overview)_&]:h-[clamp(2rem,calc(20svh-9rem),6.25rem)]">
+                <FlickeringGrid
+                  className="h-full w-full"
+                  squareSize={2}
+                  gridGap={2}
+                  style={{
+                    maskImage: "linear-gradient(to bottom, black, transparent)",
+                    WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",
+                  }}
+                />
+              </div>
+              <div className="relative z-10 mx-auto max-w-2xl px-4 pt-12 pb-24 has-[.portfolio-overview]:pt-0 sm:px-6 sm:pt-24 sm:has-[.portfolio-overview]:pt-0">
+                {children}
+              </div>
+              <Navbar />
+            </TooltipProvider>
+          </PwaProvider>
         </ThemeProvider>
       </body>
     </html>
