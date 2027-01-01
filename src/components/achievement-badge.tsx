@@ -107,6 +107,8 @@ function BadgePreview({
               width={verificationUrl ? 288 : 192}
               height={verificationUrl ? 288 : 192}
               loading="eager"
+              unoptimized={/\.(?:webp|svg)$/i.test(image)}
+              fetchPriority="high"
               onLoad={() => { if (!reduceMotion) setTurns(1); }}
               className="size-full object-contain backface-hidden"
             />
@@ -116,6 +118,7 @@ function BadgePreview({
               width={verificationUrl ? 288 : 192}
               height={verificationUrl ? 288 : 192}
               loading="eager"
+              unoptimized={/\.(?:webp|svg)$/i.test(image)}
               className="absolute inset-0 size-full rotate-y-180 object-contain backface-hidden"
             />
           </motion.span>

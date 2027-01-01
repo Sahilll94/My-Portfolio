@@ -18,22 +18,36 @@ function ProjectPreview({ title }: { title: string }) {
 
 function ProjectImage({ src, alt }: { src: string; alt: string }) {
   const [imageError, setImageError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const optimized = /\.(?:webp|svg)$/i.test(src);
 
-  if (!src || imageError) {
-    return <ProjectPreview title={alt} />;
-  }
+  useEffect(() => {
+    if (!imageError) return;
+    const retry = () => {
+      setImageError(false);
+      setAttempt((count) => count + 1);
+    };
+    window.addEventListener("online", retry);
+    return () => window.removeEventListener("online", retry);
+  }, [imageError]);
 
   return (
-    <div className="relative h-48 w-full">
-      <Image
-        src={src}
-        alt={alt}
-        fill
-        sizes="(min-width: 640px) 304px, calc(100vw - 32px)"
-        unoptimized={src.endsWith(".webp")}
-        className="object-cover"
-        onError={() => setImageError(true)}
-      />
+    <div className="relative h-48 w-full overflow-hidden">
+      <ProjectPreview title={alt} />
+      {src && !imageError && (
+        <Image
+          key={attempt}
+          src={src}
+          alt={alt}
+          fill
+          sizes="(min-width: 640px) 304px, calc(100vw - 32px)"
+          unoptimized={optimized}
+          loading={optimized ? "eager" : "lazy"}
+          fetchPriority="low"
+          className="object-cover"
+          onError={() => setImageError(true)}
+        />
+      )}
     </div>
   );
 }
@@ -44,33 +58,62 @@ function ProjectVideo({ src }: { src: string }) {
 
   useEffect(() => {
     const video = ref.current;
-    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    if (!video || connection?.saveData || !("IntersectionObserver" in window)) return;
+    const connection = (navigator as Navigator & {
+      connection?: { saveData?: boolean; effectiveType?: string };
+    }).connection;
+    if (!video || connection?.saveData ||
+        ["slow-2g", "2g"].includes(connection?.effectiveType ?? "") ||
+        !("IntersectionObserver" in window)) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let visible = false;
+    let nearby = false;
 
     const syncPlayback = () => {
-      if (!visible || reducedMotion.matches || document.hidden) {
+      if (reducedMotion.matches || document.hidden) {
         video.pause();
         return;
       }
-      if (!video.hasAttribute("src")) video.src = src;
+      if (nearby && !video.hasAttribute("src")) {
+        // Start fetching the small clip before it scrolls into view.
+        video.preload = "auto";
+        video.src = src;
+      }
+      if (!visible || !video.hasAttribute("src")) {
+        video.pause();
+        return;
+      }
       video.play().catch(() => setReady(false));
     };
-
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
+    const retryOnline = () => {
+      if (video.error && nearby) {
+        video.load();
+      }
       syncPlayback();
-    });
-    observer.observe(video);
+    };
+
+    const warmObserver = new IntersectionObserver(([entry]) => {
+      nearby = entry.isIntersecting;
+      syncPlayback();
+    }, { rootMargin: "450px 0px" });
+    const playObserver = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) nearby = true;
+      syncPlayback();
+    }, { threshold: 0.15 });
+
+    warmObserver.observe(video);
+    playObserver.observe(video);
     reducedMotion.addEventListener("change", syncPlayback);
     document.addEventListener("visibilitychange", syncPlayback);
+    window.addEventListener("online", retryOnline);
 
     return () => {
-      observer.disconnect();
+      warmObserver.disconnect();
+      playObserver.disconnect();
       reducedMotion.removeEventListener("change", syncPlayback);
       document.removeEventListener("visibilitychange", syncPlayback);
+      window.removeEventListener("online", retryOnline);
       video.pause();
     };
   }, [src]);
@@ -84,6 +127,7 @@ function ProjectVideo({ src }: { src: string }) {
       muted
       playsInline
       onPlaying={() => setReady(true)}
+      onWaiting={() => setReady(false)}
       onError={() => setReady(false)}
       className={cn("absolute inset-0 size-full object-cover motion-safe:transition-opacity", !ready && "opacity-0")}
     />
