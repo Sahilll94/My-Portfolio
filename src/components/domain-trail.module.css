@@ -1,0 +1,92 @@
+.scene {
+  display: none;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (min-width: 76rem) and (min-height: 30rem) and (prefers-reduced-motion: no-preference) {
+  .scene { display: block; }
+}
+
+/* Keep all ornamentation outside the 42rem portfolio column and its gutters. */
+.lane {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1.5rem;
+  width: calc(50% - 24rem);
+  overflow: hidden;
+  contain: layout paint;
+  opacity: 0;
+}
+
+.lane[data-active="true"] { opacity: 1; }
+
+.lane:nth-child(2) {
+  left: auto;
+  right: 1.5rem;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.wordmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: max-content;
+  padding: 7px 11px;
+  border: 1px solid color-mix(in srgb, var(--foreground) 12%, var(--background));
+  border-radius: 999px;
+  background: var(--background);
+  color: color-mix(in srgb, var(--foreground) 66%, var(--background));
+  box-shadow: 0 3px 14px color-mix(in srgb, var(--foreground) 5%, transparent);
+  font: 500 12px/1.1 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.dot {
+  flex: 0 0 5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #64748b;
+}
+
+.control {
+  pointer-events: auto;
+  position: absolute;
+  display: grid;
+  place-items: center;
+  left: 1.5rem;
+  bottom: 1.5rem;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--muted-foreground);
+  opacity: 0.68;
+  cursor: pointer;
+  transition: opacity 160ms ease;
+}
+
+.control:hover,
+.control:focus-visible { opacity: 1; }
+
+.control:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}

@@ -1,3 +1,4 @@
+import DomainTrail from "@/components/domain-trail";
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
 import { DATA } from "@/data/resume";
@@ -152,6 +153,7 @@ export default function Page() {
 
   return (
     <main className="min-h-dvh flex flex-col gap-14 relative">
+      <DomainTrail />
       <script
         type="application/ld+json"
         suppressHydrationWarning
