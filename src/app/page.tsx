@@ -184,6 +184,9 @@ export default function Page() {
           <BlurFade delay={BLUR_FADE_DELAY * 3} className="col-span-full sm:col-span-1">
             <div className="flex flex-wrap items-center gap-2 pt-1 sm:gap-3">
               <ResumeModal file={DATA.resumeUrl} />
+              <a href="/resume" className="inline-flex h-9 items-center justify-center rounded-lg border border-border px-3 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                Offline resume
+              </a>
               <SmoothScrollLink
                 href="#projects"
                 className="inline-flex h-9 items-center justify-center rounded-lg border border-border px-4 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"

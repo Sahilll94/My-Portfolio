@@ -7,8 +7,9 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/build-pwa.mjs && next build",
     "start": "next start",
+    "test:pwa": "node --test scripts/test-pwa.mjs",
     "lint": "eslint",
     "lint:fix": "eslint --fix"
   },

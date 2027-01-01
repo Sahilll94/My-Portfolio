@@ -20,6 +20,7 @@ const eslintConfig = defineConfig([
         'build/**',
         'next-env.d.ts',
         '.content-collections/**',
+        'public/sw.js',
     ]),
 ])
 
