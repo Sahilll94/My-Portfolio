@@ -4,7 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import type { Metadata, Viewport } from "next";
-import { PwaProvider } from "@/components/pwa-provider";
+import PwaRegistration from "@/components/pwa-provider";
 import "./globals.css";
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 
@@ -108,25 +108,24 @@ export default function RootLayout({
         )}
       >
         <ThemeProvider attribute="class" defaultTheme="light">
-          <PwaProvider>
-            <TooltipProvider delayDuration={0}>
-              <div className="absolute inset-x-0 top-0 z-0 h-[100px] overflow-hidden [body:has(.portfolio-overview)_&]:h-[clamp(2rem,calc(20svh-9rem),6.25rem)]">
-                <FlickeringGrid
-                  className="h-full w-full"
-                  squareSize={2}
-                  gridGap={2}
-                  style={{
-                    maskImage: "linear-gradient(to bottom, black, transparent)",
-                    WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",
-                  }}
-                />
-              </div>
-              <div className="relative z-10 mx-auto max-w-2xl px-4 pt-12 pb-24 has-[.portfolio-overview]:pt-0 sm:px-6 sm:pt-24 sm:has-[.portfolio-overview]:pt-0">
-                {children}
-              </div>
-              <Navbar />
-            </TooltipProvider>
-          </PwaProvider>
+          <PwaRegistration />
+          <TooltipProvider delayDuration={0}>
+            <div className="absolute inset-x-0 top-0 z-0 h-[100px] overflow-hidden [body:has(.portfolio-overview)_&]:h-[clamp(2rem,calc(20svh-9rem),6.25rem)]">
+              <FlickeringGrid
+                className="h-full w-full"
+                squareSize={2}
+                gridGap={2}
+                style={{
+                  maskImage: "linear-gradient(to bottom, black, transparent)",
+                  WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",
+                }}
+              />
+            </div>
+            <div className="relative z-10 mx-auto max-w-2xl px-4 pt-12 pb-24 has-[.portfolio-overview]:pt-0 sm:px-6 sm:pt-24 sm:has-[.portfolio-overview]:pt-0">
+              {children}
+            </div>
+            <Navbar />
+          </TooltipProvider>
         </ThemeProvider>
       </body>
     </html>

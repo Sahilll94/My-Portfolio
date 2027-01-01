@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
 import { ArrowLeft, Download } from "lucide-react";
 import ResumePageViewer from "@/components/resume-page-viewer";
-import { ResumePwaControls } from "@/components/pwa-provider";
 import { DATA } from "@/data/resume";
 
 export const metadata: Metadata = {
   title: "Resume | Software Development Engineer",
-  description: "View, download, or install Sahil’s Software Development Engineer resume. Backend engineering, distributed systems, full-stack development, and AI-enabled products.",
+  description: "View and download Sahil’s Software Development Engineer resume. Backend engineering, distributed systems, full-stack development, and AI-enabled products.",
   alternates: {
     canonical: `${DATA.url}/resume`,
   },
   openGraph: {
     title: "Sahil | Software Development Engineer Resume",
-    description: "View, download, or install Sahil’s Software Development Engineer resume. Backend engineering, distributed systems, full-stack development, and AI-enabled products.",
+    description: "View and download Sahil’s Software Development Engineer resume. Backend engineering, distributed systems, full-stack development, and AI-enabled products.",
     url: `${DATA.url}/resume`,
     type: "website",
     siteName: "Dev by Sahil",
@@ -80,7 +79,6 @@ export default function ResumePage() {
         </a>
       </div>
 
-      <ResumePwaControls />
       <ResumePageViewer file={DATA.resumeUrl} />
     </main>
   );

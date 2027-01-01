@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: "Dev by Sahil",
     description: DATA.description,
     lang: "en-IN",
-    start_url: "/resume",
+    start_url: "/",
     scope: "/",
     display: "standalone",
     background_color: "#ffffff",
